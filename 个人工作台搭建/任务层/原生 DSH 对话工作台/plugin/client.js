@@ -114,6 +114,12 @@ window.__ModuleLoader__.load({
         const expanded=new Set([...cards.querySelectorAll('details[open]')].map(d=>d.dataset.key))
         cards.replaceChildren()
         if(!active)return
+        if(scope?.flow){
+          cards.append(el('span','当前讨论 · '+active.title+'　候选见左侧「意图」和「结论」'),button('保存最近发言为 Raw',()=>act(async()=>{
+            const title=window.prompt('为最近一条用户发言命名，确认后保存原文');if(!title?.trim())return
+            const id=await api('flow-last-raw',{id:active.id,key:scope.key,title:title.trim()});msg.textContent='已保存原文 · '+id
+          })));return
+        }
         const pending=active.cards.filter(c=>['candidate','clarifying'].includes(c.status)).length
         const line=el('div');line.className='pn-bar'
         line.append(el('strong','待确认候选 · '+pending),button('重新识别本轮候选',()=>act(async()=>{
@@ -149,16 +155,25 @@ window.__ModuleLoader__.load({
       const del=button('删除任务',()=>{if(!scope?.task)return;const {project,task}=scope;const confirm=button('移入回收站',()=>act(async()=>{await api('remove',{project,task});removal.replaceChildren();frame.contentWindow.postMessage({protocol,type:'task-removed',project},board)}));removal.replaceChildren(el('span','移除「'+task.split('/').at(-2)+'」及其资料？'),confirm,button('保留',()=>removal.replaceChildren()))})
       const removal=el('div')
       toolbar.append(chooser,fresh);panel.append(toolbar,form,cards)
-      top.append(button('返回 DSH',()=>shutdown()),del,recycle,msg);left.append(top,removal,frame);document.body.append(left,panel,wait)
+      let flowMode=false
+      const switcher=button('流程 2.0',()=>act(()=>setMode(!flowMode)))
+      async function setMode(next){
+        const html=next?await api('flow-ui'):null
+        flowMode=next;epoch++;scope=null;selected='';sessions=[];signature='';draw();sync();toggleForm(false)
+        switcher.textContent=next?'旧版看板':'流程 2.0';del.hidden=true;recycle.hidden=true
+        if(next){frame.srcdoc=html}else{frame.removeAttribute('srcdoc');frame.src=board+'/?native=1'}
+      }
+      api('flow-projects').then(rows=>{if(rows.length && left.isConnected && !scope?.task)setMode(true).catch(e=>msg.textContent=e.message)}).catch(()=>{})
+      top.append(button('返回 DSH',()=>shutdown()),switcher,del,recycle,msg);left.append(top,removal,frame);document.body.append(left,panel,wait)
       const size=new ResizeObserver(()=>document.body.style.setProperty('--pn-h',panel.offsetHeight+'px'));size.observe(panel)
       const onMessage=async e=>{
-        if(e.origin!==board||e.source!==frame.contentWindow||e.data?.protocol!==protocol)return
+        if(e.origin!==(flowMode?location.origin:board)||e.source!==frame.contentWindow||e.data?.protocol!==protocol)return
         const m=e.data
         if(m.type==='context'){
-          frame.contentWindow.postMessage({protocol,type:'binding',key:m.key,room:selected||null},board)
+          if(!flowMode)frame.contentWindow.postMessage({protocol,type:'binding',key:m.key,room:selected||null},board)
           if(scope && scope.key===m.key && scope.project===m.project)return
           const v=++epoch;scope=m;selected='';sessions=[];signature='';toggleForm(false);removal.replaceChildren();recycle.open=false
-          del.hidden=!m.task;recycle.hidden=!m.project;msg.textContent=m.title||'项目工作台';sync();draw()
+          del.hidden=flowMode||!m.task;recycle.hidden=flowMode||!m.project;msg.textContent=m.title||'项目工作台';sync();draw()
           try{await refresh();if(epoch===v&&sessions.length){
             const last=sessionStorage.getItem('pw-native:'+m.key)
             await enter((sessions.find(s=>s.id===last)||sessions[0]).id,v)

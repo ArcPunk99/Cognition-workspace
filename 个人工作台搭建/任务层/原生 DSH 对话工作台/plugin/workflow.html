@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>项目流程</title>
+<style>
+*{box-sizing:border-box}body{font:14px/1.55 "Microsoft YaHei",sans-serif;margin:0;background:#f5f5ef;color:#24382e}header{position:sticky;top:0;background:#fafaf6;padding:10px 16px;border-bottom:1px solid #d3dacf;z-index:1}main{padding:12px 16px}section,article{padding:12px;background:white;border:1px solid #d8dfd5;border-radius:8px;margin:8px 0}button,select,input,textarea{font:inherit;padding:5px 8px;border:1px solid #b9c8ba;border-radius:5px;background:white;color:inherit}button{cursor:pointer}button:hover,button[aria-current=true]{background:#e0ecdc}nav,header,.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}h2{font-size:20px;margin:0}p{margin:6px 0;white-space:pre-wrap}small{color:#526958}dialog{width:min(480px,95%);border:1px solid #acbcaa;border-radius:10px}form,label{display:grid;gap:5px}form{gap:10px}textarea{min-height:65px}#notice{color:#345b3a}dialog::backdrop{background:#19312555}details{margin-top:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style><header><strong>项目流程</strong><select id="projects" aria-label="项目"></select><select id="tasks" aria-label="工作范围"></select><button id="reload">刷新</button></header><main><h2 id="title"></h2><p id="goal"></p><div class="controls" id="taskOps"></div><nav id="tabs"></nav><p id="notice" role="status"></p><div id="items"></div></main><dialog><form><h2></h2><p class="info"></p><div class="fields"></div><strong role="alert"></strong><div class="controls"><button type="submit">确认</button><button type="button" id="cancel">取消</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s),el=(tag,t='')=>Object.assign(document.createElement(tag),{textContent:t})
+const btn=(t,fn)=>{const b=el('button',t);b.type='button';b.onclick=()=>Promise.resolve().then(fn).catch(err=>$('#notice').textContent=err.message);return b}
+async function api(op,data={}){const res=await fetch('/api/personal-workspace',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({op,...data})});const j=await res.json();if(!j.ok)throw Error(j.error);return j.value}
+let model,tab='行动',signature='',busy=false,token=0
+const project=()=>$('#projects').value, task=()=>$('#tasks').value,current=()=>model.tasks.find(r=>r.id===task())
+const labels={行动:'actions',意图:'intents',结论:'results',资料:'raw',产物:'products'}
+function context(){const p=project(),t=task();parent.postMessage({protocol:'personal-workspace-v1',type:'context',flow:true,project:p,task:t,title:current()?.标题||p,key:JSON.stringify([p,t,'@流程2'])},location.origin==='null'?new URL(document.baseURI).origin:location.origin)}
+function form(title,info,fields,change){
+ const dlg=$('dialog'),f=$('form'),area=$('.fields');area.replaceChildren();f.querySelector('h2').textContent=title;$('.info').textContent=info;f.querySelector('[role=alert]').textContent=''
+ for(const [key,label,kind,opts] of fields){
+  const wrap=el('label',label),i=el(kind);i.name=key;i.required=!['prior','action','intent'].includes(key)
+  if(opts)for(const [v,l] of opts)i.add(new Option(l,v))
+  wrap.append(i);area.append(wrap)
+ }
+ f.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;f.querySelector('[type=submit]').disabled=true
+ try{const id=await api('flow-change',{project:project(),change:{task:task(),...change,...Object.fromEntries(new FormData(f))}});dlg.close();$('#notice').textContent='已保存 · '+id;await load(true)}
+ catch(e){f.querySelector('[role=alert]').textContent=e.message}finally{busy=false;f.querySelector('[type=submit]').disabled=false}}
+ dlg.showModal()
+}
+$('#cancel').onclick=()=>$('dialog').close()
+function decide(r,op,to,text){form(text,r.id+' · '+(r.结论本身||r.意图本身||r.目标),[],{id:r.id,expected:r.状态,op,to})}
+function convert(r,to){const fields=[['goal','要达成的目标','textarea']]
+ if(to==='Task'){fields.unshift(['title','新任务名称','input']);fields.push(['prior','前置任务','select',[['','无 · 平行任务'],...model.tasks.map(t=>[t.id,t.标题])]])}
+ else fields.unshift(['task','所属任务','select',model.tasks.filter(t=>t.状态==='进行中').map(t=>[t.id,t.标题])])
+ form('意图转为 '+to,r.意图本身,fields,{id:r.id,expected:r.状态,op:'convert',to})
+ if(to==='Action'&&task())$('form [name=task]').value=task()
+}
+function saveDoc(raw){form(raw?'接收原始资料':'保存产物',raw?'保存文本原件或来源链接，随后可确认关联。':'确认后在所选任务目录保存 Markdown，并登记产物表。',
+ [['title','标题','input'],['origin',raw?'来源':'服务目标','input'],['body',raw?'原始文本或链接':'已核对的交付正文','textarea']],{op:raw?'raw':'product'})}
+function render(){
+ const t=current();$('#title').textContent=t?.标题||model.project.标题;$('#goal').textContent=t?t.状态+' · '+t.目标:model.project.说明
+ const ops=$('#taskOps');ops.replaceChildren();if(t&&t.状态!=='已完成'){ops.append(btn('检查任务是否结束',()=>decide(t,'finish','','确认结束任务')));if(['待启动','暂停'].includes(t.状态))ops.append(btn('启动任务',()=>decide(t,'start','','确认启动任务')))}
+ const nav=$('#tabs');nav.replaceChildren()
+ for(const n of Object.keys(labels)){const b=btn(n,()=>{tab=n;render()});b.setAttribute('aria-current',String(tab===n));nav.append(b)}
+ const items=$('#items');items.replaceChildren()
+ if(tab==='资料')items.append(btn('接收资料',()=>saveDoc(true)))
+ if(tab==='产物'&&t?.状态==='已完成')items.append(btn('保存产物',()=>saveDoc(false)))
+ let rows=model[labels[tab]]
+ if(t)rows=rows.filter(r=>r['所属 Task']===t.id||r.生成对象===t.id||tab==='资料'&&(model.actions.some(a=>a['所属 Task']===t.id&&a.id===r['关联 Action'])||model.results.some(k=>k['所属 Task']===t.id&&k.依据.split(/[、,，\s]+/).includes(r.id))||model.intents.some(i=>i.id===r.关联意图&&i['所属 Task']===t.id)))
+ if(!rows.length)items.append(el('p','当前范围暂无记录'))
+ for(const r of [...rows].reverse()){
+ const card=el('article'),title=r.目标||r.意图本身||r.结论本身||r.标题或简述||r.标题
+ card.append(el('small',[r.id,r.状态,r.生成对象].filter(Boolean).join(' · ')),el('p',title))
+ const more=el('details');more.append(el('summary','依据与关联'),el('pre',Object.entries(r).filter(([k,v])=>v&&v!==title).map(([k,v])=>k+'　'+v).join('\n')));card.append(more)
+ if(tab==='资料'||tab==='产物')card.append(btn('查看原文',async()=>{const s=await api('flow-doc',{project:project(),group:labels[tab],id:r.id});more.open=true;more.querySelector('pre').textContent=s}))
+ if(tab==='资料')card.append(btn('关联到行动或意图',()=>form('确认资料关联',r.标题或简述,[['action','行动','select',[['','不调整'],...model.actions.map(x=>[x.id,x.id+' '+x.目标])]],['intent','意图','select',[['','不调整'],...model.intents.map(x=>[x.id,x.id+' '+x.意图本身])]]],{op:'linkRaw',id:r.id})))
+ if(tab==='结论'&&r.状态==='候选')for(const s of ['已确认','已否认'])card.append(btn(s==='已确认'?'确认结论':'否认结论',()=>decide(r,'result',s,s==='已确认'?'确认结论':'否认结论')))
+ if(tab==='行动'&&['候选','进行中'].includes(r.状态)){const to=r.状态==='候选'?'进行中':'已完成';card.append(btn(to==='进行中'?'开始行动':'结束行动',()=>decide(r,'action',to,to==='进行中'?'确认开始行动':'确认结束行动')))}
+ if(tab==='意图'&&r.状态==='候选')for(const to of ['Action','Task'])card.append(btn(to==='Action'?'转为行动':'转为任务',()=>convert(r,to)))
+ if(tab==='意图'&&r.状态!=='已完成')card.append(btn('关闭意图',()=>decide(r,'closeIntent','','确认关闭意图')))
+ items.append(card)
+ }}
+async function load(force=false){
+ const ver=++token,p=project(),m=await api('flow-model',{project:p});if(ver!==token||p!==project())return
+ const sig=JSON.stringify(m);if(sig===signature&&!force)return;signature=sig;model=m
+ const sel=$('#tasks'),prev=sel.value;sel.replaceChildren(new Option('项目全局',''),...m.tasks.map(t=>new Option(t.id+' '+t.标题,t.id)));sel.value=m.tasks.some(t=>t.id===prev)?prev:''
+ render();context()
+}
+async function init(){const ps=await api('flow-projects');for(const p of ps)$('#projects').add(new Option(p.标题,p.dir));if(!ps.length){$('#notice').textContent='尚无配置任务清单的项目';return}await load();setInterval(()=>{if(!document.hidden&&!busy&&!$('dialog').open)load().catch(e=>$('#notice').textContent=e.message)},3500)}
+$('#projects').onchange=()=>{$('#tasks').replaceChildren();load(true).catch(e=>$('#notice').textContent=e.message)}
+$('#tasks').onchange=()=>{render();context()};$('#reload').onclick=()=>load(true).catch(e=>$('#notice').textContent=e.message);init().catch(e=>$('#notice').textContent=e.message)
+</script></html>

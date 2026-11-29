@@ -1,6 +1,6 @@
 {
   "name": "personal-workspace-native",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -13,7 +13,9 @@
     "client.js",
     "cards.js",
     "tasks.js",
-    "cordis.patch.yml"
+    "cordis.patch.yml",
+    "workflow.js",
+    "workflow.html"
   ],
   "peerDependencies": {
     "@deepseek-ai/dsh-tools": "*"
