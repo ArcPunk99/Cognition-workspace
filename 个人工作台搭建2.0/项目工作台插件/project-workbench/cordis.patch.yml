@@ -1,0 +1,5 @@
+- insert:
+    - id: project-workbench
+      name: '@local/project-workbench'
+      config:
+        vaultPath: 'E:/project/Project'

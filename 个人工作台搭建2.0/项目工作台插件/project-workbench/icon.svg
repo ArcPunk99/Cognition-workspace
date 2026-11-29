@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="项目工作台">
+  <rect width="64" height="64" rx="14" fill="#1f4d3a"/>
+  <rect x="11" y="13" width="42" height="9" rx="3" fill="#f2efe4"/>
+  <rect x="11" y="26" width="26" height="9" rx="3" fill="#d9c48a"/>
+  <rect x="41" y="26" width="12" height="9" rx="3" fill="#7fb79a"/>
+  <rect x="11" y="39" width="18" height="9" rx="3" fill="#7fb79a"/>
+  <path d="M34 43.5l4.2 4.2 9-10" fill="none" stroke="#f2efe4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
