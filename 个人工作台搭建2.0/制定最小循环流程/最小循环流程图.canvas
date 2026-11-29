@@ -1,0 +1,243 @@
+{
+  "nodes": [
+    {
+      "id": "n0",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 150,
+      "color": "4",
+      "text": "### 项目启动\n确定目的，登记 Project。"
+    },
+    {
+      "id": "n1",
+      "type": "text",
+      "x": 0,
+      "y": 220,
+      "width": 360,
+      "height": 150,
+      "color": "3",
+      "text": "### 意图 / Trigger\n从讨论中识别候选意图，登记来源。人决定是否推进。"
+    },
+    {
+      "id": "n2",
+      "type": "text",
+      "x": 0,
+      "y": 440,
+      "width": 360,
+      "height": 150,
+      "color": "4",
+      "text": "### 开立 Task\n确认目标及前置条件。意图登记生成对象，任务反向关联意图。"
+    },
+    {
+      "id": "n3",
+      "type": "text",
+      "x": 0,
+      "y": 660,
+      "width": 360,
+      "height": 150,
+      "color": "4",
+      "text": "### 执行 Action\n对应意图与行动双向关联，经人确认进入进行中；一次行动围绕一个目标。"
+    },
+    {
+      "id": "n4",
+      "type": "text",
+      "x": 480,
+      "y": 660,
+      "width": 360,
+      "height": 150,
+      "color": "5",
+      "text": "### Raw · 可选\n保存原文并登记来源；由人确认关联。"
+    },
+    {
+      "id": "n5",
+      "type": "text",
+      "x": 480,
+      "y": 900,
+      "width": 360,
+      "height": 150,
+      "color": "3",
+      "text": "### Key Result · 可选\n结合新资料或已有信息提炼候选；人确认后生效，否认或待定时不进入已确认上下文。"
+    },
+    {
+      "id": "n6",
+      "type": "text",
+      "x": 0,
+      "y": 1100,
+      "width": 360,
+      "height": 150,
+      "color": "4",
+      "text": "### 结束 Action\n人确认本次行动结束。可无 Raw、无结论；草稿留在执行过程中。"
+    },
+    {
+      "id": "n7",
+      "type": "text",
+      "x": -480,
+      "y": 1330,
+      "width": 360,
+      "height": 150,
+      "color": "6",
+      "text": "### 阶段产物 · 可选\n行动结束后，具有交付价值的版本经人确认入库。项目产物表索引，文件默认随任务保存。"
+    },
+    {
+      "id": "n8",
+      "type": "text",
+      "x": 0,
+      "y": 1330,
+      "width": 360,
+      "height": 150,
+      "color": "3",
+      "text": "### 核对 Task 目标\n任务是否达标独立判断；可以继续行动，也可以无产物结束。"
+    },
+    {
+      "id": "n9",
+      "type": "text",
+      "x": 0,
+      "y": 1560,
+      "width": 360,
+      "height": 150,
+      "color": "4",
+      "text": "### 结束 Task\n人确认后更新状态，后续任务可引用已确认结论与产物。"
+    },
+    {
+      "id": "n10",
+      "type": "text",
+      "x": 960,
+      "y": 440,
+      "width": 360,
+      "height": 150,
+      "color": "5",
+      "text": "### 下一步探索\n结合判断与缺口，调整意图或继续当前任务。"
+    },
+    {
+      "id": "n11",
+      "type": "text",
+      "x": -480,
+      "y": 0,
+      "width": 360,
+      "height": 150,
+      "color": "6",
+      "text": "### T-001 · GPT 操作记录\n2026-11-29｜GPT 核对项目规则与台账，绘制 Canvas 并校验节点和连线。交付副本待登记至项目产物表与操作日志。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "fromNode": "n0",
+      "toNode": "n1",
+      "label": "讨论",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e1",
+      "fromNode": "n1",
+      "toNode": "n2",
+      "label": "确认新任务",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e2",
+      "fromNode": "n2",
+      "toNode": "n3",
+      "label": "确定行动目标",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e3",
+      "fromNode": "n3",
+      "toNode": "n4",
+      "label": "资料到达",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e4",
+      "fromNode": "n4",
+      "toNode": "n5",
+      "label": "形成候选判断",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e5",
+      "fromNode": "n3",
+      "toNode": "n6",
+      "label": "检查执行结果",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e6",
+      "fromNode": "n5",
+      "toNode": "n10",
+      "label": "产生新问题",
+      "fromSide": "right",
+      "toSide": "bottom",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e7",
+      "fromNode": "n10",
+      "toNode": "n1",
+      "label": "新目标",
+      "fromSide": "top",
+      "toSide": "right",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e8",
+      "fromNode": "n10",
+      "toNode": "n3",
+      "label": "已有任务",
+      "fromSide": "left",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e9",
+      "fromNode": "n6",
+      "toNode": "n7",
+      "label": "可交付版本",
+      "fromSide": "left",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e10",
+      "fromNode": "n6",
+      "toNode": "n8",
+      "label": "检查任务进展",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e11",
+      "fromNode": "n8",
+      "toNode": "n9",
+      "label": "达标",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e12",
+      "fromNode": "n8",
+      "toNode": "n10",
+      "label": "仍有缺口",
+      "fromSide": "right",
+      "toSide": "right",
+      "toEnd": "arrow"
+    }
+  ]
+}
