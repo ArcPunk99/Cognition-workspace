@@ -100,7 +100,7 @@ export function apply(ctx) {
   function attach(agent){
     if(!agent || !sessions.has(agent.id)||attached.has(agent))return
     if(sessions.get(agent.id).context.flow){
-      const tool=defineTool({name:'workspace_propose',description:'将当前用户发言中的意图和结论登记为待确认候选。可一次提交多项。',parameters:{items:{type:'array',required:true,items:{type:'object',properties:{kind:{type:'string',enum:['意图','结论'],required:true},text:{type:'string',required:true},category:{type:'string',enum:['事实','信息','已执行步骤','认知']}}}}},output:{schema:{type:'string'},render:(_a,v)=>[{type:'text',text:v}]},async execute({items}){
+      const tool=defineTool({name:'workspace_propose',description:'将当前用户发言中的意图和结论登记为待确认候选。可一次提交多项。',parameters:{items:{type:'array',required:true,items:{type:'object',additionalProperties:false,properties:{kind:{type:'string',enum:['意图','结论'],required:true},text:{type:'string',required:true},category:{type:'string',enum:['事实','信息','已执行步骤','认知']}}}}},output:{schema:{type:'string'},render:(_a,v)=>[{type:'text',text:v}]},async execute({items}){
         if(!Array.isArray(items)||!items.length||items.length>20)throw Error('请逐项提交 1 至 20 条候选')
         const s=sessions.get(agent.id),msg=(await history(s.id)).at(-1)
         if(!msg?.text)throw Error('找不到用户原话')
