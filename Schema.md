@@ -106,4 +106,4 @@ Task 级：
 
 ## 与 1.0 的差别
 
-1.0 的 Schema 和 README 按信息层、任务层、产物层和 Milestone 独立成页来写。2.0 不再把这套目录层次当作现行结构，也不手写项目汇总页。1.0 原文另存于 [1.0对照/README.md](1.0对照/README.md)、[1.0对照/Schema.md](1.0对照/Schema.md)，不删。
+1.0 的 Schema 和 README 按信息层、任务层、产物层和 Milestone 独立成页来写。2.0 不再把这套目录层次当作现行结构，也不手写项目汇总页。1.0 原文另存于 [1.0对照/README.md](个人工作台搭建/1.0对照/README.md)、[1.0对照/Schema.md](个人工作台搭建/1.0对照/Schema.md)，不删。
