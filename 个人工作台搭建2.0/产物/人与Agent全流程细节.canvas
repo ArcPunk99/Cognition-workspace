@@ -1,1190 +1,560 @@
 {
 	"nodes": [
 		{
+			"id": "grp_task",
+			"type": "group",
+			"x": 20,
+			"y": 540,
+			"width": 1760,
+			"height": 844,
+			"label": "Task · 任务内的探索循环"
+		},
+		{
+			"id": "grp_end",
+			"type": "group",
+			"x": 1820,
+			"y": 540,
+			"width": 640,
+			"height": 844,
+			"label": "Task 结束判定"
+		},
+		{
 			"id": "title",
 			"type": "text",
-			"text": "# 人与 Agent 全流程细节\nT-007「敲定人与Agent流程细节」产物 Y-015，v0.1 草稿（未经确认；.canvas 无文首，版本只登记在产物表）\n起草：2026-12-04 09:50 Asia/Shanghai\n对照：GitHub ArcPunk99/Cognition-workspace main 结论表（到 K-072）、读写规则 v2；活库只读副本 2026-12-04 09:33 Asia/Shanghai\n读法：泳道从上到下是人、主 Agent、执行 Agent、插件 / 系统、工作树；从左到右是时间顺序 ①–⑬。",
-			"x": 30,
+			"x": 20,
 			"y": 0,
-			"width": 900,
-			"height": 226
+			"width": 700,
+			"height": 124,
+			"text": "项目流程与判断参与点\n产物 Y-015，v0.2 草稿（未经确认）\nT-007「敲定人与Agent流程细节」· 2026-12-04 Asia/Shanghai"
 		},
 		{
 			"id": "legend",
 			"type": "text",
-			"text": "## 图例\n红（1）＝只能人做\n黄（3）＝Agent 起草、人确认\n绿（4）＝Agent 可全接\n节点「口径」写 K 编号的，是结论表已确认口径\n写「【尚未写入】」的，是讨论过、还没进结论表的约定，不是已定\n紫色连线（6）＝依赖尚未写入约定的流向；灰色连线＝已确认口径\n橙色组（2）＝待敲定的问题",
-			"x": 970,
+			"x": 1100,
 			"y": 0,
+			"width": 400,
+			"height": 190,
+			"text": "**图例**\n绿：Agent 可全接\n黄：Agent 起草、人确认\n红：只能人做（◇ 人工关口）\n绿实线：形成或修正意图\n虚线：蓝本中的虚线（JSON Canvas 无虚线字段，用青 5；绿虚线用 6）"
+		},
+		{
+			"id": "notes",
+			"type": "text",
+			"x": 1520,
+			"y": 0,
+			"width": 760,
+			"height": 190,
+			"text": "**注释**\n每个黄色和红色的关口都由触发表信号提醒（K-065、K-072）\n已确认：意图收三侧 K-071；开立 K-047、K-070；结论生效与取代 K-016、K-056；产物覆盖记版本 K-066–K-069；Task 结束 K-049\n尚未写入：主 Agent 分流、执行 Agent 只接执行、Raw 按场按份到达、纯执行不记、每个 Task 一个话题空间"
+		},
+		{
+			"id": "proj",
+			"type": "text",
+			"x": 40,
+			"y": 250,
+			"width": 300,
+			"height": 104,
+			"text": "**登记 Project（明确总体目的）**\n人发起，主 Agent 记\n项目总表 新增（进行中）",
+			"color": "3"
+		},
+		{
+			"id": "cand",
+			"type": "text",
+			"x": 360,
+			"y": 250,
+			"width": 300,
+			"height": 104,
+			"text": "**记录候选意图**\n主 Agent · 保留来源\n意图表 新增（候选）",
+			"color": "3"
+		},
+		{
+			"id": "g_push",
+			"type": "text",
+			"x": 680,
+			"y": 250,
+			"width": 300,
+			"height": 104,
+			"text": "**◇ 人确认推进？**\n扭老板\n触发表信号 → 已处理",
+			"color": "1"
+		},
+		{
+			"id": "newtask",
+			"type": "text",
+			"x": 80,
+			"y": 395,
+			"width": 300,
+			"height": 104,
+			"text": "**开立 Task**\n主 Agent，确认目标与前置任务\n任务清单 新增（进行中）",
+			"color": "4"
+		},
+		{
+			"id": "intent",
+			"type": "text",
+			"x": 100,
+			"y": 650,
+			"width": 340,
+			"height": 150,
+			"text": "**意图**\n主 Agent · 确定本轮方向\n意图表（候选 → 已转化）",
+			"color": "3"
+		},
+		{
+			"id": "action",
+			"type": "text",
+			"x": 520,
+			"y": 650,
+			"width": 340,
+			"height": 150,
+			"text": "**行动**\n执行 Agent · 执行或委托具体行为\n行动表（进行中）",
+			"color": "4"
+		},
+		{
+			"id": "raw",
+			"type": "text",
+			"x": 930,
+			"y": 667,
+			"width": 260,
+			"height": 116,
+			"text": "**Raw**\n主 Agent 或执行 Agent\n原始资料表新增，原文不改",
+			"color": "4"
+		},
+		{
+			"id": "judge",
+			"type": "text",
+			"x": 1260,
+			"y": 650,
+			"width": 340,
+			"height": 150,
+			"text": "**判断**\n主 Agent，结合新旧材料与已有认识\n候选写意图表或结论表",
+			"color": "4"
+		},
+		{
+			"id": "draft",
+			"type": "text",
+			"x": 140,
+			"y": 890,
+			"width": 300,
+			"height": 104,
+			"text": "**阶段草稿**\n执行 Agent · 推进中可形成\n产物/ 文件草稿（未入表）",
+			"color": "3"
+		},
+		{
+			"id": "g_save",
+			"type": "text",
+			"x": 140,
+			"y": 1020,
+			"width": 300,
+			"height": 104,
+			"text": "**◇ 保存此版？**\n扭老板\n同意入库或要求再改",
+			"color": "1"
+		},
+		{
+			"id": "art",
+			"type": "text",
+			"x": 140,
+			"y": 1150,
+			"width": 300,
+			"height": 104,
+			"text": "**产物入库**\n主 Agent · 文件随任务保存\n产物表 新增或改版本号",
+			"color": "4"
+		},
+		{
+			"id": "g_check",
+			"type": "text",
+			"x": 560,
+			"y": 890,
+			"width": 300,
+			"height": 104,
+			"text": "**◇ 人核对**\n扭老板 · 本次执行结果\n确认本次行动做完或继续",
+			"color": "1"
+		},
+		{
+			"id": "act_end",
+			"type": "text",
+			"x": 560,
+			"y": 1050,
+			"width": 300,
+			"height": 104,
+			"text": "**结束本次行动**\n主 Agent，可无新材料或结论\n行动表（已完成）",
+			"color": "4"
+		},
+		{
+			"id": "kr_cand",
+			"type": "text",
+			"x": 1280,
+			"y": 890,
+			"width": 300,
+			"height": 104,
+			"text": "**候选结论**\n主 Agent，提出判断并记录归属\n结论表 新增（候选）",
+			"color": "3"
+		},
+		{
+			"id": "g_kr",
+			"type": "text",
+			"x": 1280,
+			"y": 1020,
+			"width": 300,
+			"height": 104,
+			"text": "**◇ 人确认？**\n扭老板\n确认或否认这条结论",
+			"color": "1"
+		},
+		{
+			"id": "kr_ok",
+			"type": "text",
+			"x": 1120,
+			"y": 1150,
+			"width": 300,
+			"height": 104,
+			"text": "**已生效（Key Result）**\n主 Agent\n结论表（已确认）",
+			"color": "4"
+		},
+		{
+			"id": "kr_no",
+			"type": "text",
+			"x": 1440,
+			"y": 1150,
+			"width": 300,
+			"height": 104,
+			"text": "**待定 / 已否认**\n主 Agent · 保留记录\n结论表（候选 / 已否认）",
+			"color": "4"
+		},
+		{
+			"id": "sys_end",
+			"type": "text",
+			"x": 1830,
+			"y": 650,
+			"width": 300,
+			"height": 104,
+			"text": "**系统结束提示**\n主 Agent · 可能已达目标\n对照目标发出结束信号",
+			"color": "3"
+		},
+		{
+			"id": "human_init",
+			"type": "text",
+			"x": 2140,
+			"y": 650,
+			"width": 300,
+			"height": 104,
+			"text": "**◇ 人主动判断**\n扭老板 · 可随时发起\n随时提出是否结束 Task",
+			"color": "1"
+		},
+		{
+			"id": "wait_end",
+			"type": "text",
+			"x": 1990,
+			"y": 800,
+			"width": 300,
+			"height": 104,
+			"text": "**待确认结束**\n主 Agent 可提请\n任务清单（待确认结束）",
+			"color": "3"
+		},
+		{
+			"id": "g_end",
+			"type": "text",
+			"x": 1990,
+			"y": 940,
+			"width": 300,
+			"height": 104,
+			"text": "**◇ 人决定**\n扭老板 · 结束 Task？\nTask 目标是否已实现",
+			"color": "1"
+		},
+		{
+			"id": "cont",
+			"type": "text",
+			"x": 1830,
+			"y": 1150,
+			"width": 300,
+			"height": 104,
+			"text": "**继续当前任务**\n主 Agent\n任务清单（改回进行中）",
+			"color": "4"
+		},
+		{
+			"id": "finish",
+			"type": "text",
+			"x": 2140,
+			"y": 1150,
+			"width": 300,
+			"height": 104,
+			"text": "**结束当前任务**\n主 Agent\n任务清单（已完成）",
+			"color": "4"
+		},
+		{
+			"id": "wp_back",
+			"type": "text",
+			"x": 38,
+			"y": 1348,
+			"width": 18,
+			"height": 18,
+			"text": "·"
+		},
+		{
+			"id": "questions",
+			"type": "text",
+			"x": 20,
+			"y": 1414,
 			"width": 520,
-			"height": 306
-		},
-		{
-			"id": "stage01",
-			"type": "text",
-			"text": "### ① 汇入",
-			"x": 30,
-			"y": 346,
-			"width": 320,
-			"height": 60
-		},
-		{
-			"id": "stage02",
-			"type": "text",
-			"text": "### ② Raw 到达",
-			"x": 430,
-			"y": 346,
-			"width": 320,
-			"height": 60
-		},
-		{
-			"id": "stage03",
-			"type": "text",
-			"text": "### ③ Trigger 筛选",
-			"x": 830,
-			"y": 346,
-			"width": 320,
-			"height": 60
-		},
-		{
-			"id": "stage04",
-			"type": "text",
-			"text": "### ④ 触发表挂信号",
-			"x": 1230,
-			"y": 346,
-			"width": 320,
-			"height": 60
-		},
-		{
-			"id": "stage05",
-			"type": "text",
-			"text": "### ⑤ 人确认",
-			"x": 1630,
-			"y": 346,
-			"width": 320,
-			"height": 60
-		},
-		{
-			"id": "stage06",
-			"type": "text",
-			"text": "### ⑥ 意图转化",
-			"x": 2030,
-			"y": 346,
-			"width": 320,
-			"height": 60
-		},
-		{
-			"id": "stage07",
-			"type": "text",
-			"text": "### ⑦ Task 开立",
-			"x": 2430,
-			"y": 346,
-			"width": 320,
-			"height": 60
-		},
-		{
-			"id": "stage08",
-			"type": "text",
-			"text": "### ⑧ Action 执行",
-			"x": 2830,
-			"y": 346,
-			"width": 320,
-			"height": 60
-		},
-		{
-			"id": "stage09",
-			"type": "text",
-			"text": "### ⑨ KR / 结论",
-			"x": 3230,
-			"y": 346,
-			"width": 320,
-			"height": 60
-		},
-		{
-			"id": "stage10",
-			"type": "text",
-			"text": "### ⑩ 产物",
-			"x": 3630,
-			"y": 346,
-			"width": 320,
-			"height": 60
-		},
-		{
-			"id": "stage11",
-			"type": "text",
-			"text": "### ⑪ 结束",
-			"x": 4030,
-			"y": 346,
-			"width": 320,
-			"height": 60
-		},
-		{
-			"id": "stage12",
-			"type": "text",
-			"text": "### ⑫ 回流",
-			"x": 4430,
-			"y": 346,
-			"width": 320,
-			"height": 60
-		},
-		{
-			"id": "stage13",
-			"type": "text",
-			"text": "### ⑬ 持久化",
-			"x": 4830,
-			"y": 346,
-			"width": 320,
-			"height": 60
-		},
-		{
-			"id": "lane_H",
-			"type": "group",
-			"label": "人（扭老板）",
-			"x": 0,
-			"y": 436,
-			"width": 5180,
-			"height": 436
-		},
-		{
-			"id": "lane_M",
-			"type": "group",
-			"label": "主 Agent（工作台搭建小助理：日常对话、意图识别、判断、分流）",
-			"x": 0,
-			"y": 912,
-			"width": 5180,
-			"height": 1020
-		},
-		{
-			"id": "lane_E",
-			"type": "group",
-			"label": "执行 Agent（每个 Task 的执行 Agent / DSH / Codex / 助手 Bot：只接被分到的执行）",
-			"x": 0,
-			"y": 1972,
-			"width": 5180,
-			"height": 895
-		},
-		{
-			"id": "lane_P",
-			"type": "group",
-			"label": "工作台插件 / 系统（DSH 插件写表、Host 接口、写入方自检）",
-			"x": 0,
-			"y": 2907,
-			"width": 5180,
-			"height": 1020
-		},
-		{
-			"id": "lane_W",
-			"type": "group",
-			"label": "工作树（权威 Markdown 表）",
-			"x": 0,
-			"y": 3967,
-			"width": 5180,
-			"height": 386
-		},
-		{
-			"id": "H01",
-			"type": "text",
-			"text": "**① 交付资料**\n谁做：扭老板\n触发：有对话、外部链接、转写或文件要进工作台\n输入：原文或链接\n产出：在对话里交给主 Agent，或在面板上传\n人确认：进行中的对话要说「开始监听」，结束说停\n口径：两条上传路径 K-019；「开始监听」【尚未写入】\n**接手：只能人做**",
-			"x": 30,
-			"y": 486,
-			"width": 320,
-			"height": 356,
-			"color": "1"
-		},
-		{
-			"id": "M01",
-			"type": "text",
-			"text": "**① 收件与监听**\n谁做：主 Agent\n触发：收到交付\n输入：链接、文本、文件\n产出：已结束的读一遍即到达；进行中的只在「开始监听」后盯，结束即停，整场收成一条 Raw\n发链接默认不开监听\n口径：监听规则【尚未写入】\n**接手：Agent 可全接**",
-			"x": 30,
-			"y": 962,
-			"width": 320,
-			"height": 306,
-			"color": "4"
-		},
-		{
-			"id": "P01",
-			"type": "text",
-			"text": "**① 面板上传**\n谁做：插件（人点上传）\n输入：文件\n产出：交给②落原文\n现状：资料上传目前只收文本，未在 DSH 里实测\n口径：K-019\n**接手：Agent 可全接**",
-			"x": 30,
-			"y": 2957,
-			"width": 320,
-			"height": 256,
-			"color": "4"
-		},
-		{
-			"id": "M02",
-			"type": "text",
-			"text": "**② 按场按份判定到达**\n谁做：主 Agent\n输入：①交来的内容\n产出：一场对话或一份文件算一条 Raw，不按每条消息\n零碎闲聊、纯执行过程不到达\n口径：【尚未写入】\n**接手：Agent 可全接**",
-			"x": 430,
-			"y": 962,
-			"width": 320,
-			"height": 256,
-			"color": "4"
-		},
-		{
-			"id": "P02",
-			"type": "text",
-			"text": "**② 落原文**\n谁做：插件或主 Agent\n产出：原文写入项目 原始资料/\n到达后不改原文；优化另成新文档，标生长自\n口径：K-016、K-021\n**接手：Agent 可全接**",
-			"x": 430,
-			"y": 2957,
-			"width": 320,
-			"height": 231,
-			"color": "4"
-		},
-		{
-			"id": "W01",
-			"type": "text",
-			"text": "**原始资料表**\n谁写：插件或主 Agent\n写什么：新增 R-xxx：形态、标题或简述、来源、到达时间、库中位置\n挂哪个意图或 Action，须人在关联步骤确认（K-019）\n权威：资料到没到、原文在哪（K-061）\n口径：K-017\n**接手：Agent 可全接**",
-			"x": 430,
-			"y": 4017,
-			"width": 320,
-			"height": 306,
-			"color": "4"
-		},
-		{
-			"id": "M03",
-			"type": "text",
-			"text": "**③ 宽松触发，收束三侧**\n谁做：主 Agent\n触发：Raw 到达，或对话里冒出要做的事\n输入：Raw、项目目的、当前 Task 目标\n产出：候选意图，归到目的、目标、策略一侧；判断不再是意图类型\n意图可含假设，但不等于假设\n人确认：到⑤\n口径：K-071、K-010、K-058\n**接手：Agent 起草、人确认**",
-			"x": 830,
-			"y": 962,
-			"width": 320,
-			"height": 356,
-			"color": "3"
-		},
-		{
-			"id": "M04",
-			"type": "text",
-			"text": "**③ 四类去向卡片**\n谁做：主 Agent\n产出：只出可能成立的去向问句：开新项目、开新任务、做动作、记录 KR\n四类是去向，不改意图类型\n人确认：到⑤\n口径：【尚未写入】\n**接手：Agent 起草、人确认**",
-			"x": 830,
-			"y": 1354,
-			"width": 320,
-			"height": 256,
-			"color": "3"
-		},
-		{
-			"id": "M05",
-			"type": "text",
-			"text": "**③ 从 Raw 抽 KR 的前提**\n谁做：主 Agent\n触发：人有意图要求抽取\n产出：以项目目的、Task 目标为锚点提候选 KR；无锚点不按原文密度捞\n划掉不等于删除\n口径：K-052（尚未经真实项目验证）\n**接手：Agent 起草、人确认**",
-			"x": 830,
-			"y": 1646,
-			"width": 320,
-			"height": 256,
-			"color": "3"
-		},
-		{
-			"id": "W02",
-			"type": "text",
-			"text": "**意图表（候选入表）**\n谁写：主 Agent\n写什么：I-xxx：所属项目、所属 Task、意图本身、状态=候选、来源或依据、形成时间\n不填目标（K-045）\n候选状态在⑤处理前不变（K-065）\n权威：意图状态和生成对象（K-061）\n**接手：Agent 可全接**",
-			"x": 830,
-			"y": 4017,
-			"width": 320,
-			"height": 281,
-			"color": "4"
-		},
-		{
-			"id": "P03",
-			"type": "text",
-			"text": "**④ 写入即挂信号**\n谁做：写入方（插件或主 Agent）\n触发：同一次写入让「人要决定的事」变长\n产出：触发表追加一行；来源四类：意图待转化、待确认结论、产物待更新、结束提议\n同类同对象待处理期间只留一行\n口径：K-065、K-072\n**接手：Agent 可全接**",
-			"x": 1230,
-			"y": 2957,
-			"width": 320,
-			"height": 306,
-			"color": "4"
-		},
-		{
-			"id": "P04",
-			"type": "text",
-			"text": "**④ 便签与卡片显示**\n谁做：插件\n输入：触发表待处理行\n产出：右侧便签（目的、目标、行动、结论，是 / 否）\n只读权威表，不另存状态（K-009、K-061）\n标签区即触发表的可视化：【尚未写入】\n**接手：Agent 可全接**",
-			"x": 1230,
-			"y": 3299,
-			"width": 320,
-			"height": 306,
-			"color": "4"
-		},
-		{
-			"id": "P05",
-			"type": "text",
-			"text": "**④ 巡检只查漏**\n谁做：主 Agent 或脚本\n产出：可挂「待决」类信号，不产生新语义\n现状：A-025 只读试跑\n要不要定期跑，见待敲定\n口径：K-072\n**接手：Agent 可全接**",
-			"x": 1230,
-			"y": 3641,
-			"width": 320,
-			"height": 256,
-			"color": "4"
-		},
-		{
-			"id": "W03",
-			"type": "text",
-			"text": "**触发表**\n谁写：写入方\n写什么：TR-xxx：来源类型、指向对象、要人做的决定、由什么引起、状态=待处理、形成时间\n不抄被指向对象的状态\n权威：待人处理的信号（读写规则第 9 条）\n口径：K-065\n**接手：Agent 可全接**",
-			"x": 1230,
-			"y": 4017,
-			"width": 320,
-			"height": 306,
-			"color": "4"
-		},
-		{
-			"id": "H02",
-			"type": "text",
-			"text": "**⑤ 是或否**\n谁做：扭老板\n触发：触发表有待处理行\n输入：便签或卡片上的问句和依据\n产出：是 → 进⑥；否 → 不转化，不往下走\n默认先提议，说「写入」才改文件（读写规则第 6 条）\n口径：K-024\n**接手：只能人做**",
-			"x": 1630,
-			"y": 486,
-			"width": 320,
-			"height": 306,
-			"color": "1"
-		},
-		{
-			"id": "P06",
-			"type": "text",
-			"text": "**⑤ 回填处理结果**\n谁做：插件或主 Agent\n产出：触发表 状态=已处理，填处理结果、处理时间\n对象自己的状态变化不自动关信号\n口径：K-072\n**接手：Agent 可全接**",
-			"x": 1630,
-			"y": 2957,
-			"width": 320,
-			"height": 231,
-			"color": "4"
-		},
-		{
-			"id": "M06",
-			"type": "text",
-			"text": "**⑥ 选意图出口**\n谁做：主 Agent\n输入：⑤确认的意图\n产出：生成 Task / 生成 Action / 服务 Project，三选一\n没有「生成 KR」出口\n人确认：出口随⑤一起确认\n口径：K-045、K-050、K-057、K-071\n**接手：Agent 起草、人确认**",
-			"x": 2030,
-			"y": 962,
-			"width": 320,
-			"height": 281,
-			"color": "3"
-		},
-		{
-			"id": "H03",
-			"type": "text",
-			"text": "**⑥ 改项目目的**\n谁做：扭老板\n触发：意图走「服务 Project」\n产出：项目总表 总体目的 只记当前目的\n人确认后才改\n口径：K-050、K-051\n**接手：只能人做**",
-			"x": 2030,
-			"y": 486,
-			"width": 320,
-			"height": 256,
-			"color": "1"
-		},
-		{
-			"id": "W04",
-			"type": "text",
-			"text": "**意图表（转化）**\n谁写：主 Agent\n写什么：状态 候选 → 已转化；生成对象=T- / A-\n改为已完成须人确认\n口径：K-047、读写规则第 11 条\n**接手：Agent 可全接**",
-			"x": 2030,
-			"y": 4017,
-			"width": 320,
-			"height": 231,
-			"color": "4"
-		},
-		{
-			"id": "M07",
-			"type": "text",
-			"text": "**⑦ Task 开立关口**\n谁做：主 Agent（写入方自检）\n输入：意图 + Task 草稿\n产出：意图表有生成对象，且任务清单有关联意图；缺一项不算开立\n不同目标开平行 Task；须先做完的填前置\n口径：K-047、K-048、K-029\n**接手：Agent 可全接**",
-			"x": 2430,
-			"y": 962,
-			"width": 320,
-			"height": 281,
-			"color": "4"
-		},
-		{
-			"id": "H04",
-			"type": "text",
-			"text": "**⑦ 启动 Task**\n谁做：扭老板\n产出：Task 不自动启动\n前置任务未经人确认结束，后一条不具备执行条件\n口径：K-029\n**接手：只能人做**",
-			"x": 2430,
-			"y": 486,
-			"width": 320,
-			"height": 231,
-			"color": "1"
-		},
-		{
-			"id": "E01",
-			"type": "text",
-			"text": "**⑦ 每个 Task 一个话题空间**\n谁做：执行侧\n产出：每个 Task 一个话题空间或独立执行 Agent，作为该任务入口\n还没有 Task 的，走主 Agent 对话\n口径：【尚未写入】\n**接手：Agent 可全接**",
-			"x": 2430,
-			"y": 2022,
-			"width": 320,
-			"height": 231,
-			"color": "4"
-		},
-		{
-			"id": "W05",
-			"type": "text",
-			"text": "**任务清单 + 任务目录**\n谁写：主 Agent\n写什么：T-xxx：所属项目、标题、目标、状态、前置任务、关联意图、形成时间、任务目录\n建任务目录和任务页，页上不抄状态\n口径：K-023、K-048、K-061\n**接手：Agent 可全接**",
-			"x": 2430,
-			"y": 4017,
-			"width": 320,
-			"height": 256,
-			"color": "4"
-		},
-		{
-			"id": "M08",
-			"type": "text",
-			"text": "**⑧ 开 Action**\n谁做：主 Agent\n输入：Task 目标或已确认意图\n产出：行动表候选行；关联意图不能空，缺了不写入\n讨论本身可直接开成 Action\n人确认：确认才进行中，否认不开\n口径：K-024、K-059、K-070\n**接手：Agent 起草、人确认**",
-			"x": 2830,
-			"y": 962,
-			"width": 320,
-			"height": 281,
-			"color": "3"
-		},
-		{
-			"id": "E02",
-			"type": "text",
-			"text": "**⑧ 执行**\n谁做：执行 Agent / DSH / Codex / 助手 Bot\n输入：被分到的 Action 目标\n产出：执行结果，交回主 Agent\n只接执行，不各自判断意图；Action 不绑定某一个助手\n口径：主 Agent 分流【尚未写入】\n**接手：Agent 可全接**",
-			"x": 2830,
-			"y": 2022,
-			"width": 320,
-			"height": 281,
-			"color": "4"
-		},
-		{
-			"id": "E03",
-			"type": "text",
-			"text": "**⑧ 何时回到 Trigger**\n谁做：执行 Agent\n触发：中途发散、冒出新目标、策略变更、执行中发现问题\n产出：交回主 Agent，回到③\n纯执行过程不记录\n口径：【尚未写入】\n**接手：Agent 可全接**",
-			"x": 2830,
-			"y": 2339,
-			"width": 320,
-			"height": 256,
-			"color": "4"
-		},
-		{
-			"id": "E04",
-			"type": "text",
-			"text": "**⑧ 执行中到达的资料**\n谁做：执行 Agent\n产出：按②入 Raw\nAction 结束不等于一定有 Raw 或 KR\n口径：K-025\n**接手：Agent 可全接**",
-			"x": 2830,
-			"y": 2631,
-			"width": 320,
-			"height": 206,
-			"color": "4"
-		},
-		{
-			"id": "W06",
-			"type": "text",
-			"text": "**行动表（任务目录内）**\n谁写：主 Agent\n写什么：A-xxx：所属 Task、目标、状态（候选 / 进行中 / 已完成 / 暂停）、执行过程位置、关联意图\n权威：行动状态（K-061）\n口径：K-024\n**接手：Agent 可全接**",
-			"x": 2830,
-			"y": 4017,
-			"width": 320,
-			"height": 256,
-			"color": "4"
-		},
-		{
-			"id": "M09",
-			"type": "text",
-			"text": "**⑨ 提名候选 KR**\n谁做：主 Agent\n输入：Raw、讨论、执行结果\n产出：结论表候选行：种类、结论本身、依据只填 Raw ID、关联意图或 Action 至少一项\n附一句「推进了目标哪一段」；未入库的对话先记是哪次\n一条只说一件事\n口径：K-016、K-030、K-054、K-063、K-070\n**接手：Agent 起草、人确认**",
-			"x": 3230,
-			"y": 962,
-			"width": 320,
-			"height": 356,
-			"color": "3"
-		},
-		{
-			"id": "M10",
-			"type": "text",
-			"text": "**⑨ 取代旧结论**\n谁做：主 Agent\n产出：新条以候选进，写明和哪条冲突、冲突在哪\n确认后旧条改已否认，新条填生长自；确认前旧条不动\n口径：K-056\n**接手：Agent 起草、人确认**",
-			"x": 3230,
-			"y": 1354,
-			"width": 320,
-			"height": 256,
-			"color": "3"
-		},
-		{
-			"id": "H05",
-			"type": "text",
-			"text": "**⑨ 确认或否认 KR**\n谁做：扭老板\n输入：「待确认结论」信号\n产出：已确认才是已生效 KR\n否认不结束所挂 Action\n口径：K-016、K-021\n**接手：只能人做**",
-			"x": 3230,
-			"y": 486,
-			"width": 320,
-			"height": 231,
-			"color": "1"
-		},
-		{
-			"id": "P07",
-			"type": "text",
-			"text": "**⑨ 写入硬校验**\n谁做：插件\n产出：结论缺关联意图和 Action、Action 缺关联意图 → 拒绝写入\n现状：A-026 进行中\n口径：K-070\n**接手：Agent 可全接**",
-			"x": 3230,
-			"y": 2957,
-			"width": 320,
-			"height": 231,
-			"color": "4"
-		},
-		{
-			"id": "W07",
-			"type": "text",
-			"text": "**结论表**\n谁写：主 Agent\n写什么：K-xxx：状态 候选 → 已确认 / 已否认；依据=Raw ID；生长自\n同时在触发表挂「待确认结论」\n权威：结论状态（K-061）\n口径：K-016、K-072\n**接手：Agent 可全接**",
-			"x": 3230,
-			"y": 4017,
-			"width": 320,
-			"height": 256,
-			"color": "4"
-		},
-		{
-			"id": "M11",
-			"type": "text",
-			"text": "**⑩ 列受影响产物**\n谁做：主 Agent\n触发：结论转已确认，改了某份产物依据的口径\n产出：逐份挂「产物待更新」\n未确认前不改已有产物\n口径：K-060、K-062、K-072\n**接手：Agent 可全接**",
-			"x": 3630,
-			"y": 962,
-			"width": 320,
-			"height": 256,
-			"color": "4"
-		},
-		{
-			"id": "H06",
-			"type": "text",
-			"text": "**⑩ 出新版还是不改**\n谁做：扭老板\n产出：出新版入库，或明说不必改\n全部消化，这一轮才算完\n口径：K-062、读写规则第 2 条\n**接手：只能人做**",
-			"x": 3630,
-			"y": 486,
-			"width": 320,
-			"height": 206,
-			"color": "1"
-		},
-		{
-			"id": "E05",
-			"type": "text",
-			"text": "**⑩ 起草新版产物**\n谁做：执行 Agent\n产出：覆盖原文件，文首写版本号\n目标变了才新开一份，填生长自\n人确认后才入库\n口径：K-067、K-068\n**接手：Agent 起草、人确认**",
-			"x": 3630,
-			"y": 2022,
-			"width": 320,
-			"height": 231,
-			"color": "3"
-		},
-		{
-			"id": "W08",
-			"type": "text",
-			"text": "**产物/ 与产物表**\n谁写：主 Agent\n位置：项目级 产物/；README、Schema、读写规则正文在库根\n产物表：版本暂写在标题括号（TR-025 未决）\n数据表本身不算产物\n口径：K-014、K-066 至 K-069\n**接手：Agent 可全接**",
-			"x": 3630,
-			"y": 4017,
-			"width": 320,
-			"height": 281,
-			"color": "4"
-		},
-		{
-			"id": "M12",
-			"type": "text",
-			"text": "**⑪ 结束提议**\n谁做：主 Agent\n触发：对照目标判断已实现\n产出：Task 状态 进行中 → 待确认结束，挂「结束提议」\n不得自行改为已完成\n口径：K-049、K-072\n**接手：Agent 起草、人确认**",
-			"x": 4030,
-			"y": 962,
-			"width": 320,
-			"height": 256,
-			"color": "3"
-		},
-		{
-			"id": "H07",
-			"type": "text",
-			"text": "**⑪ 确认结束**\n谁做：扭老板\n产出：确认 → 已完成；否认 → 改回进行中\n人也可直接改为已完成\n口径：K-049\n**接手：只能人做**",
-			"x": 4030,
-			"y": 486,
-			"width": 320,
-			"height": 231,
-			"color": "1"
-		},
-		{
-			"id": "M13",
-			"type": "text",
-			"text": "**⑪ 收官检验**\n谁做：主 Agent\n触发：Task 有已确认的收官 Conclusion\n产出：对照 Task 目标查缺口\n没有这个触发就不做\n口径：K-053、K-055\n**接手：Agent 可全接**",
-			"x": 4030,
-			"y": 1254,
-			"width": 320,
-			"height": 256,
-			"color": "4"
-		},
-		{
-			"id": "W09",
-			"type": "text",
-			"text": "**任务清单（状态）**\n谁写：主 Agent\n写什么：状态 进行中 / 待确认结束 / 已完成\n收官 Conclusion 是 Task 字段，任务清单目前没有这一列\n口径：K-049、K-053\n**接手：Agent 可全接**",
-			"x": 4030,
-			"y": 4017,
-			"width": 320,
-			"height": 256,
-			"color": "4"
-		},
-		{
-			"id": "M14",
-			"type": "text",
-			"text": "**⑫ KR 推动或修正意图**\n谁做：主 Agent\n输入：已确认 KR\n产出：新的候选意图，或修正已有意图，回到③\n改项目目的仍须人确认\n口径：主环（意图 → 行动 → KR → 意图）；K-050\n**接手：Agent 起草、人确认**",
-			"x": 4430,
-			"y": 962,
-			"width": 320,
-			"height": 281,
-			"color": "3"
-		},
-		{
-			"id": "P08",
-			"type": "text",
-			"text": "**⑬ 写表与操作日志**\n谁做：写入方\n产出：每次写追加一条操作日志\n写必记，读不记，只追加不改\n口径：K-008\n**接手：Agent 可全接**",
-			"x": 4830,
-			"y": 2957,
-			"width": 320,
-			"height": 206,
-			"color": "4"
-		},
-		{
-			"id": "P09",
-			"type": "text",
-			"text": "**⑬ git 提交与推送**\n谁做：写入方\n触发：工作区干净\n产出：本机提交；产物更新时提交信息写版本号\nObsidian Git 自动推到 GitHub main\n口径：K-067；自动推送是现行做法，结论表未写\n**接手：Agent 可全接**",
-			"x": 4830,
-			"y": 3199,
-			"width": 320,
-			"height": 281,
-			"color": "4"
-		},
-		{
-			"id": "H08",
-			"type": "text",
-			"text": "**⑬ 处理脏工作区**\n谁做：扭老板\n触发：工作区有不是本次的改动\n产出：人先提交或说明，Agent 再写\n口径：现行做法，结论表未写\n**接手：只能人做**",
-			"x": 4830,
-			"y": 486,
-			"width": 320,
-			"height": 206,
-			"color": "1"
-		},
-		{
-			"id": "W10",
-			"type": "text",
-			"text": "**操作日志 + git 历史**\n操作日志只记发生过什么，不是当前状态的权威（K-061）\n版本历史在 git，不另存实体文件（K-068）\n**接手：Agent 可全接**",
-			"x": 4830,
-			"y": 4017,
-			"width": 320,
-			"height": 206,
-			"color": "4"
-		},
-		{
-			"id": "grp_questions",
-			"type": "group",
-			"label": "待敲定的问题（需扭老板定）",
-			"x": 0,
-			"y": 4393,
-			"width": 3900,
-			"height": 261,
-			"color": "2"
-		},
-		{
-			"id": "Q01",
-			"type": "text",
-			"text": "**话题空间是否就等于主 Agent 对话**\n每个 Task 一个话题空间（尚未写入）；还没 Task 的走主 Agent 对话。两者是同一个入口，还是 Task 空间另起一个执行 Agent？",
-			"x": 30,
-			"y": 4443,
-			"width": 400,
-			"height": 156,
-			"color": "2"
-		},
-		{
-			"id": "Q02",
-			"type": "text",
-			"text": "**巡检兜底要不要做、多久一次**\nK-072 只许巡检查漏、挂「待决」，不产生新语义。A-025 正在只读试跑，结果出来再定频率。",
-			"x": 460,
-			"y": 4443,
-			"width": 400,
-			"height": 131,
-			"color": "2"
-		},
-		{
-			"id": "Q03",
-			"type": "text",
-			"text": "**Key Judgment 要不要成为独立层**\n未确认分叉。与 K-071（判断不再是意图类型）、K-016（结论就是 KR）可能冲突，本图不画进主环。",
-			"x": 890,
-			"y": 4443,
-			"width": 400,
-			"height": 156,
-			"color": "2"
-		},
-		{
-			"id": "Q04",
-			"type": "text",
-			"text": "**I-038 是否并入**\nI-038 仍是候选：目的、目标、策略、判断分别是项目、任务、行动、KR 的前提。与 K-057 出口三条、K-071 冲突未消。",
-			"x": 1320,
-			"y": 4443,
-			"width": 400,
-			"height": 156,
-			"color": "2"
-		},
-		{
-			"id": "Q05",
-			"type": "text",
-			"text": "**四类去向卡片怎么对上意图出口**\n卡片问：开新项目、开新任务、做动作、记录 KR；出口是：服务 Project、生成 Task、生成 Action，没有生成 KR。「开新项目」和「记录 KR」各落在哪？",
-			"x": 1750,
-			"y": 4443,
-			"width": 400,
-			"height": 181,
-			"color": "2"
-		},
-		{
-			"id": "Q06",
-			"type": "text",
-			"text": "**Action 有没有「待确认结束」**\nK-072 说 Task 或 Action 都可改「待确认结束」并挂结束提议；K-024 的 Action 状态只有候选、进行中、已完成、暂停。",
-			"x": 2180,
-			"y": 4443,
-			"width": 400,
-			"height": 156,
-			"color": "2"
-		},
-		{
-			"id": "Q07",
-			"type": "text",
-			"text": "**收官 Conclusion 放在哪**\nK-053、K-055 说 Conclusion 是 Task 字段，任务清单字段里还没有这一列。",
-			"x": 2610,
-			"y": 4443,
-			"width": 400,
-			"height": 131,
-			"color": "2"
-		},
-		{
-			"id": "Q08",
-			"type": "text",
-			"text": "**插件写表与 K-009 怎么并存**\nK-009「前端看板只是视图……现在不开发前端」仍是已确认；插件已在写表、编辑产物。K-064 已否认，没有替代（TR-008 待处理）。",
-			"x": 3040,
-			"y": 4443,
-			"width": 400,
-			"height": 156,
-			"color": "2"
-		},
-		{
-			"id": "Q09",
-			"type": "text",
-			"text": "**执行结果怎么交回主 Agent**\n执行 Agent 交回的是对话链接、Raw，还是一条消息？交回后由谁判断要不要回到③？",
-			"x": 3470,
-			"y": 4443,
-			"width": 400,
-			"height": 131,
-			"color": "2"
-		},
-		{
-			"id": "reconcile",
-			"type": "text",
-			"text": "## 活库对账（只读发现，未改库）\nK-072 的生长自列为空，正文却写「本条生长自 K-065」；关联意图、关联 Action 两列都空，与 K-070 不符\n结论表文首汇总写到 K-071，K-072 未列入；README、Schema、读写规则 v2 引用到 K-070\n读写规则第 10 条与 K-009 仍写「现在不开发前端」，插件已在开发写表\n意图表文首第 13 行仍是 K-011 时期旧说法（TR-034 待处理）；I-009 有生成对象 T-004 但仍为候选（TR-012）\nTR-018、TR-020 至 TR-023 的结束提议仍待处理",
-			"x": 30,
-			"y": 4694,
-			"width": 900,
-			"height": 206
+			"height": 312,
+			"text": "**待敲定（9）**\n话题空间＝主 Agent 对话？\n巡检兜底做不做\nKey Judgment 独立层？\nI-038 并不并入\n去向卡片怎么对上意图出口\nAction 要不要「待确认结束」\n收官 Conclusion 放哪\n插件写表与 K-009\n执行结果怎么交回"
 		}
 	],
 	"edges": [
 		{
 			"id": "e01",
-			"fromNode": "H01",
-			"fromSide": "bottom",
-			"toNode": "M01",
-			"toSide": "top",
-			"toEnd": "arrow",
-			"label": "交付"
+			"fromNode": "proj",
+			"fromSide": "right",
+			"toNode": "cand",
+			"toSide": "left",
+			"toEnd": "arrow"
 		},
 		{
 			"id": "e02",
-			"fromNode": "M01",
+			"fromNode": "cand",
 			"fromSide": "right",
-			"toNode": "M02",
+			"toNode": "g_push",
 			"toSide": "left",
-			"toEnd": "arrow",
-			"label": "尚未写入：到达判定",
-			"color": "6"
+			"toEnd": "arrow"
 		},
 		{
 			"id": "e03",
-			"fromNode": "P01",
-			"fromSide": "right",
-			"toNode": "P02",
-			"toSide": "left",
+			"fromNode": "g_push",
+			"fromSide": "top",
+			"toNode": "cand",
+			"toSide": "top",
 			"toEnd": "arrow",
-			"label": "上传即到达"
+			"label": "暂不推进",
+			"color": "5"
 		},
 		{
 			"id": "e04",
-			"fromNode": "M02",
+			"fromNode": "g_push",
 			"fromSide": "bottom",
-			"toNode": "P02",
-			"toSide": "top",
+			"toNode": "newtask",
+			"toSide": "right",
 			"toEnd": "arrow",
-			"label": "落原文"
+			"label": "确认新任务"
 		},
 		{
 			"id": "e05",
-			"fromNode": "P02",
+			"fromNode": "newtask",
 			"fromSide": "bottom",
-			"toNode": "W01",
+			"toNode": "intent",
 			"toSide": "top",
-			"toEnd": "arrow",
-			"label": "登记"
+			"toEnd": "arrow"
 		},
 		{
 			"id": "e06",
-			"fromNode": "W01",
-			"fromSide": "right",
-			"toNode": "M03",
-			"toSide": "left",
+			"fromNode": "g_push",
+			"fromSide": "bottom",
+			"toNode": "action",
+			"toSide": "top",
 			"toEnd": "arrow",
-			"label": "识别意图"
+			"label": "已有任务，增开 Action"
 		},
 		{
 			"id": "e07",
-			"fromNode": "M03",
-			"fromSide": "bottom",
-			"toNode": "M04",
-			"toSide": "top",
+			"fromNode": "intent",
+			"fromSide": "right",
+			"toNode": "action",
+			"toSide": "left",
 			"toEnd": "arrow",
-			"label": "尚未写入：出去向卡片",
-			"color": "6"
+			"label": "驱动行动"
 		},
 		{
 			"id": "e08",
-			"fromNode": "M03",
+			"fromNode": "action",
 			"fromSide": "right",
-			"toNode": "W02",
-			"toSide": "right",
+			"toNode": "raw",
+			"toSide": "left",
 			"toEnd": "arrow",
-			"label": "候选入表"
+			"label": "反馈"
 		},
 		{
 			"id": "e09",
-			"fromNode": "W02",
+			"fromNode": "raw",
 			"fromSide": "right",
-			"toNode": "P03",
+			"toNode": "judge",
 			"toSide": "left",
 			"toEnd": "arrow",
-			"label": "写入即挂信号"
+			"label": "取阅"
 		},
 		{
 			"id": "e10",
-			"fromNode": "P03",
-			"fromSide": "bottom",
-			"toNode": "W03",
+			"fromNode": "judge",
+			"fromSide": "top",
+			"toNode": "intent",
 			"toSide": "top",
 			"toEnd": "arrow",
-			"label": "追加 TR"
+			"label": "形成或修正意图",
+			"color": "4"
 		},
 		{
 			"id": "e11",
-			"fromNode": "P05",
+			"fromNode": "judge",
 			"fromSide": "bottom",
-			"toNode": "W03",
-			"toSide": "top",
+			"toNode": "action",
+			"toSide": "bottom",
 			"toEnd": "arrow",
-			"label": "挂「待决」"
+			"label": "目标不变，继续行动",
+			"color": "6"
 		},
 		{
 			"id": "e12",
-			"fromNode": "W03",
-			"fromSide": "right",
-			"toNode": "P04",
-			"toSide": "right",
+			"fromNode": "judge",
+			"fromSide": "bottom",
+			"toNode": "kr_cand",
+			"toSide": "top",
 			"toEnd": "arrow",
-			"label": "显示"
+			"label": "可形成"
 		},
 		{
 			"id": "e13",
-			"fromNode": "P04",
+			"fromNode": "judge",
 			"fromSide": "right",
-			"toNode": "H02",
+			"toNode": "sys_end",
 			"toSide": "left",
 			"toEnd": "arrow",
-			"label": "人看卡片"
+			"label": "已确认结论可供后续判断",
+			"color": "5"
 		},
 		{
 			"id": "e14",
-			"fromNode": "M04",
-			"fromSide": "right",
-			"toNode": "H02",
-			"toSide": "left",
+			"fromNode": "action",
+			"fromSide": "bottom",
+			"toNode": "draft",
+			"toSide": "top",
 			"toEnd": "arrow",
-			"label": "尚未写入：去向问句",
-			"color": "6"
+			"label": "推进中可起草",
+			"color": "5"
 		},
 		{
 			"id": "e15",
-			"fromNode": "H02",
+			"fromNode": "draft",
 			"fromSide": "bottom",
-			"toNode": "P06",
+			"toNode": "g_save",
 			"toSide": "top",
 			"toEnd": "arrow",
-			"label": "是 / 否都回填"
+			"label": "留稿"
 		},
 		{
 			"id": "e16",
-			"fromNode": "H02",
-			"fromSide": "right",
-			"toNode": "M06",
-			"toSide": "left",
-			"toEnd": "arrow",
-			"label": "是"
-		},
-		{
-			"id": "e17",
-			"fromNode": "M06",
-			"fromSide": "top",
-			"toNode": "H03",
-			"toSide": "bottom",
-			"toEnd": "arrow",
-			"label": "服务 Project"
-		},
-		{
-			"id": "e18",
-			"fromNode": "M06",
+			"fromNode": "g_save",
 			"fromSide": "bottom",
-			"toNode": "W04",
+			"toNode": "art",
 			"toSide": "top",
-			"toEnd": "arrow",
-			"label": "写生成对象"
-		},
-		{
-			"id": "e19",
-			"fromNode": "M06",
-			"fromSide": "right",
-			"toNode": "M07",
-			"toSide": "left",
-			"toEnd": "arrow",
-			"label": "生成 Task"
-		},
-		{
-			"id": "e20",
-			"fromNode": "M07",
-			"fromSide": "right",
-			"toNode": "W05",
-			"toSide": "right",
-			"toEnd": "arrow",
-			"label": "写任务"
-		},
-		{
-			"id": "e21",
-			"fromNode": "M07",
-			"fromSide": "top",
-			"toNode": "H04",
-			"toSide": "bottom",
-			"toEnd": "arrow",
-			"label": "待启动"
-		},
-		{
-			"id": "e22",
-			"fromNode": "H04",
-			"fromSide": "right",
-			"toNode": "E01",
-			"toSide": "right",
-			"toEnd": "arrow",
-			"label": "尚未写入：启动后进入",
-			"color": "6"
-		},
-		{
-			"id": "e23",
-			"fromNode": "M06",
-			"fromSide": "top",
-			"toNode": "M08",
-			"toSide": "top",
-			"toEnd": "arrow",
-			"label": "生成 Action"
-		},
-		{
-			"id": "e24",
-			"fromNode": "M08",
-			"fromSide": "right",
-			"toNode": "W06",
-			"toSide": "right",
-			"toEnd": "arrow",
-			"label": "候选入表"
-		},
-		{
-			"id": "e25",
-			"fromNode": "M08",
-			"fromSide": "bottom",
-			"toNode": "E02",
-			"toSide": "top",
-			"toEnd": "arrow",
-			"label": "尚未写入：分出执行",
-			"color": "6"
-		},
-		{
-			"id": "e26",
-			"fromNode": "E01",
-			"fromSide": "right",
-			"toNode": "E02",
-			"toSide": "left",
-			"toEnd": "arrow",
-			"label": "尚未写入",
-			"color": "6"
-		},
-		{
-			"id": "e27",
-			"fromNode": "E02",
-			"fromSide": "bottom",
-			"toNode": "E03",
-			"toSide": "top",
-			"toEnd": "arrow"
-		},
-		{
-			"id": "e28",
-			"fromNode": "E03",
-			"fromSide": "top",
-			"toNode": "M03",
-			"toSide": "bottom",
-			"toEnd": "arrow",
-			"label": "尚未写入：回到③",
-			"color": "6"
-		},
-		{
-			"id": "e29",
-			"fromNode": "E02",
-			"fromSide": "bottom",
-			"toNode": "E04",
-			"toSide": "top",
-			"toEnd": "arrow"
-		},
-		{
-			"id": "e30",
-			"fromNode": "E02",
-			"fromSide": "right",
-			"toNode": "M09",
-			"toSide": "left",
-			"toEnd": "arrow",
-			"label": "执行结果"
-		},
-		{
-			"id": "e31",
-			"fromNode": "M09",
-			"fromSide": "right",
-			"toNode": "W07",
-			"toSide": "right",
-			"toEnd": "arrow",
-			"label": "候选入表"
-		},
-		{
-			"id": "e32",
-			"fromNode": "M09",
-			"fromSide": "right",
-			"toNode": "P07",
-			"toSide": "right",
-			"toEnd": "arrow",
-			"label": "校验"
-		},
-		{
-			"id": "e33",
-			"fromNode": "M10",
-			"fromSide": "bottom",
-			"toNode": "W07",
-			"toSide": "top",
-			"toEnd": "arrow",
-			"label": "取代"
-		},
-		{
-			"id": "e34",
-			"fromNode": "W07",
-			"fromSide": "left",
-			"toNode": "H05",
-			"toSide": "left",
-			"toEnd": "arrow",
-			"label": "待确认结论"
-		},
-		{
-			"id": "e35",
-			"fromNode": "H05",
-			"fromSide": "right",
-			"toNode": "M11",
-			"toSide": "left",
 			"toEnd": "arrow",
 			"label": "确认"
 		},
 		{
-			"id": "e36",
-			"fromNode": "M11",
-			"fromSide": "top",
-			"toNode": "H06",
-			"toSide": "bottom",
-			"toEnd": "arrow",
-			"label": "产物待更新"
-		},
-		{
-			"id": "e37",
-			"fromNode": "H06",
-			"fromSide": "right",
-			"toNode": "E05",
-			"toSide": "right",
-			"toEnd": "arrow",
-			"label": "出新版"
-		},
-		{
-			"id": "e38",
-			"fromNode": "E05",
+			"id": "e17",
+			"fromNode": "action",
 			"fromSide": "bottom",
-			"toNode": "W08",
+			"toNode": "g_check",
 			"toSide": "top",
 			"toEnd": "arrow",
-			"label": "人确认后入库"
+			"color": "5"
 		},
 		{
-			"id": "e39",
-			"fromNode": "H05",
-			"fromSide": "right",
-			"toNode": "M12",
-			"toSide": "left",
-			"toEnd": "arrow",
-			"label": "目标已实现"
-		},
-		{
-			"id": "e40",
-			"fromNode": "M12",
-			"fromSide": "top",
-			"toNode": "H07",
+			"id": "e18",
+			"fromNode": "g_check",
+			"fromSide": "left",
+			"toNode": "action",
 			"toSide": "bottom",
 			"toEnd": "arrow",
-			"label": "结束提议"
+			"label": "继续本次执行",
+			"color": "5"
 		},
 		{
-			"id": "e41",
-			"fromNode": "H07",
-			"fromSide": "right",
-			"toNode": "W09",
-			"toSide": "right",
-			"toEnd": "arrow",
-			"label": "写状态"
-		},
-		{
-			"id": "e42",
-			"fromNode": "W09",
-			"fromSide": "top",
-			"toNode": "M13",
-			"toSide": "bottom",
-			"toEnd": "arrow",
-			"label": "有 Conclusion"
-		},
-		{
-			"id": "e43",
-			"fromNode": "H05",
-			"fromSide": "right",
-			"toNode": "M14",
-			"toSide": "left",
-			"toEnd": "arrow",
-			"label": "已确认 KR"
-		},
-		{
-			"id": "e44",
-			"fromNode": "M14",
-			"fromSide": "top",
-			"toNode": "M03",
+			"id": "e19",
+			"fromNode": "g_check",
+			"fromSide": "bottom",
+			"toNode": "act_end",
 			"toSide": "top",
 			"toEnd": "arrow",
-			"label": "回到③ 闭环"
+			"label": "确认结束"
 		},
 		{
-			"id": "e45",
-			"fromNode": "W09",
-			"fromSide": "right",
-			"toNode": "P08",
-			"toSide": "left",
-			"toEnd": "arrow",
-			"label": "每次写"
-		},
-		{
-			"id": "e46",
-			"fromNode": "P08",
+			"id": "e20",
+			"fromNode": "kr_cand",
 			"fromSide": "bottom",
-			"toNode": "P09",
+			"toNode": "g_kr",
 			"toSide": "top",
 			"toEnd": "arrow"
 		},
 		{
-			"id": "e47",
-			"fromNode": "H08",
+			"id": "e21",
+			"fromNode": "g_kr",
 			"fromSide": "bottom",
-			"toNode": "P09",
+			"toNode": "kr_ok",
 			"toSide": "top",
 			"toEnd": "arrow",
-			"label": "人处理后"
+			"label": "是"
 		},
 		{
-			"id": "e48",
-			"fromNode": "P09",
+			"id": "e22",
+			"fromNode": "g_kr",
 			"fromSide": "bottom",
-			"toNode": "W10",
+			"toNode": "kr_no",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "否 / 待定"
+		},
+		{
+			"id": "e23",
+			"fromNode": "sys_end",
+			"fromSide": "bottom",
+			"toNode": "wait_end",
 			"toSide": "top",
 			"toEnd": "arrow"
+		},
+		{
+			"id": "e24",
+			"fromNode": "human_init",
+			"fromSide": "bottom",
+			"toNode": "wait_end",
+			"toSide": "top",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e25",
+			"fromNode": "wait_end",
+			"fromSide": "bottom",
+			"toNode": "g_end",
+			"toSide": "top",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e26",
+			"fromNode": "g_end",
+			"fromSide": "bottom",
+			"toNode": "cont",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "否"
+		},
+		{
+			"id": "e27",
+			"fromNode": "g_end",
+			"fromSide": "bottom",
+			"toNode": "finish",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "是"
+		},
+		{
+			"id": "e28",
+			"fromNode": "cont",
+			"fromSide": "bottom",
+			"toNode": "wp_back",
+			"toSide": "right",
+			"toEnd": "arrow",
+			"label": "继续探索，回到当前 Task",
+			"color": "6"
+		},
+		{
+			"id": "e29",
+			"fromNode": "wp_back",
+			"fromSide": "top",
+			"toNode": "intent",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"color": "6"
 		}
 	]
 }
