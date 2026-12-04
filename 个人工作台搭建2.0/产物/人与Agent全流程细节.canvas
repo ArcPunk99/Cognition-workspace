@@ -5,8 +5,6 @@
 		{"id":"title","type":"text","text":"项目流程与判断参与点\n产物 Y-015，v0.2 草稿（未经确认）\nT-007「敲定人与Agent流程细节」· 2026-12-04 Asia/Shanghai","x":20,"y":0,"width":700,"height":124},
 		{"id":"legend","type":"text","text":"**图例**\n绿：Agent 可全接\n黄：Agent 起草、人确认\n红：只能人做（◇ 人工关口）\n绿实线：形成或修正意图\n虚线：蓝本中的虚线（JSON Canvas 无虚线字段，用青 5；绿虚线用 6）","x":1100,"y":0,"width":400,"height":190},
 		{"id":"notes","type":"text","text":"**注释**\n每个黄色和红色的关口都由触发表信号提醒（K-065、K-072）\n已确认：意图收三侧 K-071；开立 K-047、K-070；结论生效与取代 K-016、K-056；产物覆盖记版本 K-066–K-069；Task 结束 K-049\n尚未写入：主 Agent 分流、执行 Agent 只接执行、Raw 按场按份到达、纯执行不记、每个 Task 一个话题空间","x":1520,"y":0,"width":760,"height":190},
-		{"id":"proj","type":"text","text":"**登记 Project（明确总体目的）**\n人发起，主 Agent 记\n项目总表 新增（进行中）","x":40,"y":250,"width":300,"height":104,"color":"3"},
-		{"id":"cand","type":"text","text":"**记录候选意图**\n主 Agent · 保留来源\n意图表 新增（候选）","x":360,"y":250,"width":300,"height":104,"color":"3"},
 		{"id":"g_push","type":"text","text":"**◇ 人确认推进？**\n扭老板\n触发表信号 → 已处理","x":680,"y":250,"width":300,"height":104,"color":"1"},
 		{"id":"newtask","type":"text","text":"**开立 Task**\n主 Agent，确认目标与前置任务\n任务清单 新增（进行中）","x":80,"y":395,"width":300,"height":104,"color":"4"},
 		{"id":"intent","type":"text","text":"**意图**\n主 Agent · 确定本轮方向\n意图表（候选 → 已转化）","x":100,"y":650,"width":340,"height":150,"color":"3"},
@@ -29,7 +27,9 @@
 		{"id":"g_end","type":"text","text":"**◇ 人决定**\n扭老板 · 结束 Task？\nTask 目标是否已实现","x":1990,"y":940,"width":300,"height":104,"color":"1"},
 		{"id":"cont","type":"text","text":"**继续当前任务**\n主 Agent\n任务清单（改回进行中）","x":1830,"y":1150,"width":300,"height":104,"color":"4"},
 		{"id":"finish","type":"text","text":"**结束当前任务**\n主 Agent\n任务清单（已完成）","x":2140,"y":1150,"width":300,"height":104,"color":"4"},
-		{"id":"g_check","type":"text","text":"**◇ 人核对**\n扭老板 · 本次执行结果\n确认本次行动做完或继续","x":560,"y":916,"width":300,"height":104,"color":"1"}
+		{"id":"g_check","type":"text","text":"**◇ 人核对**\n扭老板 · 本次执行结果\n确认本次行动做完或继续","x":560,"y":916,"width":300,"height":104,"color":"1"},
+		{"id":"proj","type":"text","text":"**登记 Project（明确总体目的）**\n人发起，主 Agent 记\n项目总表 新增（进行中）","x":20,"y":220,"width":300,"height":104,"color":"3"},
+		{"id":"cand","type":"text","text":"**记录候选意图**\n主 Agent · 保留来源\n意图表 新增（候选）","x":400,"y":220,"width":300,"height":104,"color":"3"}
 	],
 	"edges":[
 		{"id":"e01","fromNode":"proj","fromSide":"right","toNode":"cand","toSide":"left"},
