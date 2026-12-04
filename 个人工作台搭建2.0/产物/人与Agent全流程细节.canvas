@@ -1,65 +1,561 @@
 {
-	"nodes":[
-		{"id":"grp_task","type":"group","x":20,"y":540,"width":1760,"height":844,"label":"Task · 任务内的探索循环"},
-		{"id":"grp_end","type":"group","x":1820,"y":540,"width":640,"height":844,"label":"Task 结束判定"},
-		{"id":"title","type":"text","text":"项目流程与判断参与点\n产物 Y-015，v0.2 草稿（未经确认）\nT-007「敲定人与Agent流程细节」· 2026-12-04 Asia/Shanghai","x":20,"y":0,"width":700,"height":124},
-		{"id":"legend","type":"text","text":"**图例**\n绿：Agent 可全接\n黄：Agent 起草、人确认\n红：只能人做（◇ 人工关口）\n绿实线：形成或修正意图\n虚线：蓝本中的虚线（JSON Canvas 无虚线字段，用青 5；绿虚线用 6）","x":1100,"y":0,"width":400,"height":190},
-		{"id":"notes","type":"text","text":"**注释**\n每个黄色和红色的关口都由触发表信号提醒（K-065、K-072）\n已确认：意图收三侧 K-071；开立 K-047、K-070；结论生效与取代 K-016、K-056；产物覆盖记版本 K-066–K-069；Task 结束 K-049\n尚未写入：主 Agent 分流、执行 Agent 只接执行、Raw 按场按份到达、纯执行不记、每个 Task 一个话题空间","x":1520,"y":0,"width":760,"height":190},
-		{"id":"g_push","type":"text","text":"**◇ 人确认推进？**\n扭老板\n触发表信号 → 已处理","x":680,"y":250,"width":300,"height":104,"color":"1"},
-		{"id":"newtask","type":"text","text":"**开立 Task**\n主 Agent，确认目标与前置任务\n任务清单 新增（进行中）","x":80,"y":395,"width":300,"height":104,"color":"4"},
-		{"id":"intent","type":"text","text":"**意图**\n主 Agent · 确定本轮方向\n意图表（候选 → 已转化）","x":100,"y":650,"width":340,"height":150,"color":"3"},
-		{"id":"action","type":"text","text":"**行动**\n执行 Agent · 执行或委托具体行为\n行动表（进行中）","x":520,"y":650,"width":340,"height":150,"color":"4"},
-		{"id":"raw","type":"text","text":"**Raw**\n主 Agent 或执行 Agent\n原始资料表新增，原文不改","x":930,"y":667,"width":260,"height":116,"color":"4"},
-		{"id":"judge","type":"text","text":"**判断**\n主 Agent，结合新旧材料与已有认识\n候选写意图表或结论表","x":1260,"y":650,"width":340,"height":150,"color":"4"},
-		{"id":"draft","type":"text","text":"**阶段草稿**\n执行 Agent · 推进中可形成\n产物/ 文件草稿（未入表）","x":140,"y":890,"width":300,"height":104,"color":"3"},
-		{"id":"g_save","type":"text","text":"**◇ 保存此版？**\n扭老板\n同意入库或要求再改","x":140,"y":1020,"width":300,"height":104,"color":"1"},
-		{"id":"art","type":"text","text":"**产物入库**\n主 Agent · 文件随任务保存\n产物表 新增或改版本号","x":140,"y":1150,"width":300,"height":104,"color":"4"},
-		{"id":"act_end","type":"text","text":"**结束本次行动**\n主 Agent，可无新材料或结论\n行动表（已完成）","x":560,"y":1050,"width":300,"height":104,"color":"4"},
-		{"id":"kr_cand","type":"text","text":"**候选结论**\n主 Agent，提出判断并记录归属\n结论表 新增（候选）","x":1280,"y":890,"width":300,"height":104,"color":"3"},
-		{"id":"wp_back","type":"text","text":"·","x":38,"y":1348,"width":18,"height":18},
-		{"id":"questions","type":"text","text":"**待敲定（9）**\n话题空间＝主 Agent 对话？\n巡检兜底做不做\nKey Judgment 独立层？\nI-038 并不并入\n去向卡片怎么对上意图出口\nAction 要不要「待确认结束」\n收官 Conclusion 放哪\n插件写表与 K-009\n执行结果怎么交回","x":20,"y":1414,"width":520,"height":312},
-		{"id":"g_kr","type":"text","text":"**◇ 人确认？**\n扭老板\n确认或否认这条结论","x":1280,"y":1020,"width":300,"height":104,"color":"1"},
-		{"id":"kr_ok","type":"text","text":"**已生效（Key Result）**\n主 Agent\n结论表（已确认）","x":1120,"y":1150,"width":300,"height":104,"color":"4"},
-		{"id":"kr_no","type":"text","text":"**待定 / 已否认**\n主 Agent · 保留记录\n结论表（候选 / 已否认）","x":1440,"y":1150,"width":300,"height":104,"color":"4"},
-		{"id":"sys_end","type":"text","text":"**系统结束提示**\n主 Agent · 可能已达目标\n对照目标发出结束信号","x":1830,"y":650,"width":300,"height":104,"color":"3"},
-		{"id":"human_init","type":"text","text":"**◇ 人主动判断**\n扭老板 · 可随时发起\n随时提出是否结束 Task","x":2140,"y":650,"width":300,"height":104,"color":"1"},
-		{"id":"wait_end","type":"text","text":"**待确认结束**\n主 Agent 可提请\n任务清单（待确认结束）","x":1990,"y":800,"width":300,"height":104,"color":"3"},
-		{"id":"g_end","type":"text","text":"**◇ 人决定**\n扭老板 · 结束 Task？\nTask 目标是否已实现","x":1990,"y":940,"width":300,"height":104,"color":"1"},
-		{"id":"cont","type":"text","text":"**继续当前任务**\n主 Agent\n任务清单（改回进行中）","x":1830,"y":1150,"width":300,"height":104,"color":"4"},
-		{"id":"finish","type":"text","text":"**结束当前任务**\n主 Agent\n任务清单（已完成）","x":2140,"y":1150,"width":300,"height":104,"color":"4"},
-		{"id":"g_check","type":"text","text":"**◇ 人核对**\n扭老板 · 本次执行结果\n确认本次行动做完或继续","x":560,"y":916,"width":300,"height":104,"color":"1"},
-		{"id":"proj","type":"text","text":"**登记 Project（明确总体目的）**\n人发起，主 Agent 记\n项目总表 新增（进行中）","x":20,"y":220,"width":300,"height":104,"color":"3"},
-		{"id":"cand","type":"text","text":"**记录候选意图**\n主 Agent · 保留来源\n意图表 新增（候选）","x":400,"y":220,"width":300,"height":104,"color":"3"}
+	"nodes": [
+		{
+			"id": "grp_task",
+			"type": "group",
+			"x": 20,
+			"y": 620,
+			"width": 1760,
+			"height": 844,
+			"label": "主界面 · 任务内的探索循环"
+		},
+		{
+			"id": "grp_end",
+			"type": "group",
+			"x": 1820,
+			"y": 620,
+			"width": 640,
+			"height": 844,
+			"label": "Task 结束判定"
+		},
+		{
+			"id": "title",
+			"type": "text",
+			"x": 20,
+			"y": 0,
+			"width": 760,
+			"height": 124,
+			"text": "项目流程与判断参与点\n产物 Y-015，v0.4 草稿（未经确认）\nT-007「敲定人与Agent流程细节」· 2026-12-04 Asia/Shanghai"
+		},
+		{
+			"id": "legend",
+			"type": "text",
+			"x": 1100,
+			"y": 0,
+			"width": 400,
+			"height": 200,
+			"text": "**图例**\n绿：Agent 可全接\n黄：Agent 起草、人确认\n红：只能人做（◇ 人工关口）\n绿实线：形成或修正意图\n虚线：蓝本中的虚线（JSON Canvas 无虚线字段，用青 5；绿虚线用 6）"
+		},
+		{
+			"id": "notes",
+			"type": "text",
+			"x": 1540,
+			"y": 0,
+			"width": 740,
+			"height": 340,
+			"text": "**注释**\n本版按扭老板 2026-12-04 点定：判断为意图第四层并增加生成结论出口（将取代 K-071，尚未写入结论表）。左侧可注入创建项目、任务、动作、结论，只注去向，不直接开立。外部资料另开到达入口，进入同一交互空间，先评支撑再出 Trigger。\nTrigger 区收全部决定；多轮判定、上下文攒够才吐出卡片。人可确定、否认或修改，修改回交互空间并记 bad case。图上分散的红关口都是同一收件箱里的不同卡片，不并成一个关口。\n产物由 Action 推动，产物不是 Action。产物工作区只放生成中草稿；确认入库后进 Library。Library 只收 Trigger 全量、Raw、已入库产物，不另存状态（K-009）。Action 分类先有，Skill Hub 后建。\n人确认建议一次通过后，结论直接已生效，与 K-016「先候选再确认」的差异尚未另点。仍有效：开立 K-047、K-070；结论生效与取代 K-016、K-056；产物 K-066–K-069；Task 结束 K-049；信号 K-065、K-072（来源种类需扩展）。"
+		},
+		{
+			"id": "space",
+			"type": "text",
+			"x": 40,
+			"y": 310,
+			"width": 300,
+			"height": 104,
+			"text": "**交互空间（对话 / 资料到达）**\n人对话或上传，可注入四类去向\n同一空间，两种入口",
+			"color": "3"
+		},
+		{
+			"id": "assess",
+			"type": "text",
+			"x": 360,
+			"y": 310,
+			"width": 300,
+			"height": 104,
+			"text": "**多轮判定，吐出 Trigger**\n主 Agent · 攒够上下文再拆类型\n资料先评支撑；不直接开立",
+			"color": "3"
+		},
+		{
+			"id": "g_trig",
+			"type": "text",
+			"x": 680,
+			"y": 310,
+			"width": 300,
+			"height": 104,
+			"text": "**◇ Trigger 区（全部决定）**\n扭老板 · 确定 / 否认 / 修改\n修改记 bad case；红关口都在此",
+			"color": "1"
+		},
+		{
+			"id": "kr_ok",
+			"type": "text",
+			"x": 1040,
+			"y": 310,
+			"width": 300,
+			"height": 104,
+			"text": "**已生效（Key Result）**\n主 Agent · 一次确认即生效\n结论表（已确认）",
+			"color": "4"
+		},
+		{
+			"id": "proj",
+			"type": "text",
+			"x": 40,
+			"y": 455,
+			"width": 300,
+			"height": 104,
+			"text": "**登记 Project（明确总体目的）**\n人确认后，主 Agent 记\n项目总表 新增或改目的",
+			"color": "3"
+		},
+		{
+			"id": "newtask",
+			"type": "text",
+			"x": 360,
+			"y": 455,
+			"width": 300,
+			"height": 104,
+			"text": "**开立 Task**\n主 Agent，确认目标与前置任务\n任务清单 新增（进行中）",
+			"color": "4"
+		},
+		{
+			"id": "kr_no",
+			"type": "text",
+			"x": 1040,
+			"y": 455,
+			"width": 300,
+			"height": 104,
+			"text": "**待定 / 已否认**\n主 Agent · 保留记录\n结论表（候选 / 已否认）",
+			"color": "4"
+		},
+		{
+			"id": "intent",
+			"type": "text",
+			"x": 100,
+			"y": 730,
+			"width": 340,
+			"height": 150,
+			"text": "**意图（四侧）**\n主 Agent · 目的、目标、策略、判断\n意图表（候选 → 已转化）",
+			"color": "3"
+		},
+		{
+			"id": "action",
+			"type": "text",
+			"x": 520,
+			"y": 730,
+			"width": 340,
+			"height": 150,
+			"text": "**行动（按分类执行）**\n执行 Agent · 分类先有，Hub 后建\n行动表（进行中）",
+			"color": "4"
+		},
+		{
+			"id": "raw",
+			"type": "text",
+			"x": 930,
+			"y": 747,
+			"width": 260,
+			"height": 116,
+			"text": "**Raw**\n主 Agent 或执行 Agent\n原始资料表新增，原文不改",
+			"color": "4"
+		},
+		{
+			"id": "judge",
+			"type": "text",
+			"x": 1260,
+			"y": 730,
+			"width": 340,
+			"height": 150,
+			"text": "**判断（过程）**\n主 Agent · 结合新旧材料与已有认识\n可形成判断意图，建议生成结论",
+			"color": "4"
+		},
+		{
+			"id": "draft",
+			"type": "text",
+			"x": 140,
+			"y": 970,
+			"width": 300,
+			"height": 104,
+			"text": "**产物工作区 · 阶段草稿**\n由 Action 推动，产物不是 Action\n产物/ 文件草稿（未入表）",
+			"color": "3"
+		},
+		{
+			"id": "g_save",
+			"type": "text",
+			"x": 140,
+			"y": 1100,
+			"width": 300,
+			"height": 104,
+			"text": "**◇ 保存此版？**\n扭老板 · Trigger 卡片\n同意入库或要求再改",
+			"color": "1"
+		},
+		{
+			"id": "art",
+			"type": "text",
+			"x": 140,
+			"y": 1230,
+			"width": 300,
+			"height": 104,
+			"text": "**产物入库（进 Library）**\n主 Agent · 文件随任务保存\n产物表 新增或改版本号",
+			"color": "4"
+		},
+		{
+			"id": "g_check",
+			"type": "text",
+			"x": 560,
+			"y": 970,
+			"width": 300,
+			"height": 104,
+			"text": "**◇ 人核对**\n扭老板 · Trigger 卡片\n确认本次行动做完或继续",
+			"color": "1"
+		},
+		{
+			"id": "act_end",
+			"type": "text",
+			"x": 560,
+			"y": 1130,
+			"width": 300,
+			"height": 104,
+			"text": "**结束本次行动**\n主 Agent，可无新材料或结论\n行动表（已完成）",
+			"color": "4"
+		},
+		{
+			"id": "sys_end",
+			"type": "text",
+			"x": 1830,
+			"y": 730,
+			"width": 300,
+			"height": 104,
+			"text": "**系统结束提示**\n主 Agent · 可能已达目标\n对照目标发出结束信号",
+			"color": "3"
+		},
+		{
+			"id": "human_init",
+			"type": "text",
+			"x": 2140,
+			"y": 730,
+			"width": 300,
+			"height": 104,
+			"text": "**◇ 人主动判断**\n扭老板 · 可随时发起\n随时提出是否结束 Task",
+			"color": "1"
+		},
+		{
+			"id": "wait_end",
+			"type": "text",
+			"x": 1990,
+			"y": 880,
+			"width": 300,
+			"height": 104,
+			"text": "**待确认结束**\n主 Agent 可提请\n任务清单（待确认结束）· Trigger",
+			"color": "3"
+		},
+		{
+			"id": "g_end",
+			"type": "text",
+			"x": 1990,
+			"y": 1020,
+			"width": 300,
+			"height": 104,
+			"text": "**◇ 人决定**\n扭老板 · Trigger 卡片\nTask 目标是否已实现",
+			"color": "1"
+		},
+		{
+			"id": "cont",
+			"type": "text",
+			"x": 1830,
+			"y": 1230,
+			"width": 300,
+			"height": 104,
+			"text": "**继续当前任务**\n主 Agent\n任务清单（改回进行中）",
+			"color": "4"
+		},
+		{
+			"id": "finish",
+			"type": "text",
+			"x": 2140,
+			"y": 1230,
+			"width": 300,
+			"height": 104,
+			"text": "**结束当前任务**\n主 Agent\n任务清单（已完成）",
+			"color": "4"
+		},
+		{
+			"id": "wp_back",
+			"type": "text",
+			"x": 38,
+			"y": 1428,
+			"width": 18,
+			"height": 18,
+			"text": "·"
+		},
+		{
+			"id": "questions",
+			"type": "text",
+			"x": 20,
+			"y": 1494,
+			"width": 560,
+			"height": 312,
+			"text": "**待敲定**\n巡检兜底做不做\n四侧与生成结论出口是否写入结论表\n一次确认即生效 vs K-016\nAction 要不要「待确认结束」\n收官 Conclusion 放哪\n目标创建字段与动态摘要怎么落\nbad case 如何用来优化系统\n插件写表与 K-009\n执行结果怎么交回"
+		},
+		{
+			"id": "library",
+			"type": "text",
+			"x": 600,
+			"y": 1494,
+			"width": 500,
+			"height": 156,
+			"text": "**Library（全量视图，不另存状态）**\nTrigger 全量（已决定 + 未决定）\nRaw 原始信息\n已入库产物"
+		}
 	],
-	"edges":[
-		{"id":"e01","fromNode":"proj","fromSide":"right","toNode":"cand","toSide":"left"},
-		{"id":"e02","fromNode":"cand","fromSide":"right","toNode":"g_push","toSide":"left"},
-		{"id":"e03","fromNode":"g_push","fromSide":"top","toNode":"cand","toSide":"top","color":"5","label":"暂不推进"},
-		{"id":"e04","fromNode":"g_push","fromSide":"bottom","toNode":"newtask","toSide":"right","label":"确认新任务"},
-		{"id":"e05","fromNode":"newtask","fromSide":"bottom","toNode":"intent","toSide":"top"},
-		{"id":"e06","fromNode":"g_push","fromSide":"bottom","toNode":"action","toSide":"top","label":"已有任务，增开 Action"},
-		{"id":"e07","fromNode":"intent","fromSide":"right","toNode":"action","toSide":"left","label":"驱动行动"},
-		{"id":"e08","fromNode":"action","fromSide":"right","toNode":"raw","toSide":"left","label":"反馈"},
-		{"id":"e09","fromNode":"raw","fromSide":"right","toNode":"judge","toSide":"left","label":"取阅"},
-		{"id":"e10","fromNode":"judge","fromSide":"top","toNode":"intent","toSide":"top","color":"4","label":"形成或修正意图"},
-		{"id":"e11","fromNode":"judge","fromSide":"bottom","toNode":"action","toSide":"bottom","color":"6","label":"目标不变，继续行动"},
-		{"id":"e12","fromNode":"judge","fromSide":"bottom","toNode":"kr_cand","toSide":"top","label":"可形成"},
-		{"id":"e13","fromNode":"judge","fromSide":"right","toNode":"sys_end","toSide":"left","color":"5","label":"已确认结论可供后续判断"},
-		{"id":"e14","fromNode":"action","fromSide":"bottom","toNode":"draft","toSide":"top","color":"5","label":"推进中可起草"},
-		{"id":"e15","fromNode":"draft","fromSide":"bottom","toNode":"g_save","toSide":"top","label":"留稿"},
-		{"id":"e16","fromNode":"g_save","fromSide":"bottom","toNode":"art","toSide":"top","label":"确认"},
-		{"id":"e17","fromNode":"action","fromSide":"bottom","toNode":"g_check","toSide":"top","color":"5"},
-		{"id":"e18","fromNode":"g_check","fromSide":"left","toNode":"action","toSide":"bottom","color":"5","label":"继续本次执行"},
-		{"id":"e19","fromNode":"g_check","fromSide":"bottom","toNode":"act_end","toSide":"top","label":"确认结束"},
-		{"id":"e20","fromNode":"kr_cand","fromSide":"bottom","toNode":"g_kr","toSide":"top"},
-		{"id":"e21","fromNode":"g_kr","fromSide":"bottom","toNode":"kr_ok","toSide":"top","label":"是"},
-		{"id":"e22","fromNode":"g_kr","fromSide":"bottom","toNode":"kr_no","toSide":"top","label":"否 / 待定"},
-		{"id":"e23","fromNode":"sys_end","fromSide":"bottom","toNode":"wait_end","toSide":"top"},
-		{"id":"e24","fromNode":"human_init","fromSide":"bottom","toNode":"wait_end","toSide":"top"},
-		{"id":"e25","fromNode":"wait_end","fromSide":"bottom","toNode":"g_end","toSide":"top"},
-		{"id":"e26","fromNode":"g_end","fromSide":"bottom","toNode":"cont","toSide":"top","label":"否"},
-		{"id":"e27","fromNode":"g_end","fromSide":"bottom","toNode":"finish","toSide":"top","label":"是"},
-		{"id":"e28","fromNode":"cont","fromSide":"bottom","toNode":"wp_back","toSide":"right","color":"6","label":"继续探索，回到当前 Task"},
-		{"id":"e29","fromNode":"wp_back","fromSide":"top","toNode":"intent","toSide":"left","color":"6"}
+	"edges": [
+		{
+			"id": "e01",
+			"fromNode": "space",
+			"fromSide": "right",
+			"toNode": "assess",
+			"toSide": "left",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e02",
+			"fromNode": "assess",
+			"fromSide": "right",
+			"toNode": "g_trig",
+			"toSide": "left",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e03",
+			"fromNode": "g_trig",
+			"fromSide": "top",
+			"toNode": "space",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "修改 / 暂不推进",
+			"color": "5"
+		},
+		{
+			"id": "e04",
+			"fromNode": "g_trig",
+			"fromSide": "left",
+			"toNode": "proj",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "确认服务项目"
+		},
+		{
+			"id": "e05",
+			"fromNode": "g_trig",
+			"fromSide": "bottom",
+			"toNode": "newtask",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "确认新任务"
+		},
+		{
+			"id": "e06",
+			"fromNode": "newtask",
+			"fromSide": "bottom",
+			"toNode": "intent",
+			"toSide": "top",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e07",
+			"fromNode": "g_trig",
+			"fromSide": "bottom",
+			"toNode": "action",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "已有任务，增开 Action"
+		},
+		{
+			"id": "e08",
+			"fromNode": "g_trig",
+			"fromSide": "right",
+			"toNode": "kr_ok",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "确认生成结论"
+		},
+		{
+			"id": "e09",
+			"fromNode": "g_trig",
+			"fromSide": "right",
+			"toNode": "kr_no",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "否 / 待定"
+		},
+		{
+			"id": "e10",
+			"fromNode": "intent",
+			"fromSide": "right",
+			"toNode": "action",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "驱动行动"
+		},
+		{
+			"id": "e11",
+			"fromNode": "action",
+			"fromSide": "right",
+			"toNode": "raw",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "反馈"
+		},
+		{
+			"id": "e12",
+			"fromNode": "raw",
+			"fromSide": "right",
+			"toNode": "judge",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "取阅"
+		},
+		{
+			"id": "e13",
+			"fromNode": "judge",
+			"fromSide": "top",
+			"toNode": "intent",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "形成或修正意图",
+			"color": "4"
+		},
+		{
+			"id": "e14",
+			"fromNode": "judge",
+			"fromSide": "bottom",
+			"toNode": "action",
+			"toSide": "bottom",
+			"toEnd": "arrow",
+			"label": "目标不变，继续行动",
+			"color": "6"
+		},
+		{
+			"id": "e15",
+			"fromNode": "judge",
+			"fromSide": "top",
+			"toNode": "assess",
+			"toSide": "bottom",
+			"toEnd": "arrow",
+			"label": "形成判断意图，建议生成结论",
+			"color": "5"
+		},
+		{
+			"id": "e16",
+			"fromNode": "judge",
+			"fromSide": "right",
+			"toNode": "sys_end",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"label": "已确认结论可供后续判断",
+			"color": "5"
+		},
+		{
+			"id": "e17",
+			"fromNode": "action",
+			"fromSide": "bottom",
+			"toNode": "draft",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "推进中可起草",
+			"color": "5"
+		},
+		{
+			"id": "e18",
+			"fromNode": "draft",
+			"fromSide": "bottom",
+			"toNode": "g_save",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "留稿"
+		},
+		{
+			"id": "e19",
+			"fromNode": "g_save",
+			"fromSide": "bottom",
+			"toNode": "art",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "确认"
+		},
+		{
+			"id": "e20",
+			"fromNode": "action",
+			"fromSide": "bottom",
+			"toNode": "g_check",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"color": "5"
+		},
+		{
+			"id": "e21",
+			"fromNode": "g_check",
+			"fromSide": "left",
+			"toNode": "action",
+			"toSide": "bottom",
+			"toEnd": "arrow",
+			"label": "继续本次执行",
+			"color": "5"
+		},
+		{
+			"id": "e22",
+			"fromNode": "g_check",
+			"fromSide": "bottom",
+			"toNode": "act_end",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "确认结束"
+		},
+		{
+			"id": "e23",
+			"fromNode": "sys_end",
+			"fromSide": "bottom",
+			"toNode": "wait_end",
+			"toSide": "top",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e24",
+			"fromNode": "human_init",
+			"fromSide": "bottom",
+			"toNode": "wait_end",
+			"toSide": "top",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e25",
+			"fromNode": "wait_end",
+			"fromSide": "bottom",
+			"toNode": "g_end",
+			"toSide": "top",
+			"toEnd": "arrow"
+		},
+		{
+			"id": "e26",
+			"fromNode": "g_end",
+			"fromSide": "bottom",
+			"toNode": "cont",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "否"
+		},
+		{
+			"id": "e27",
+			"fromNode": "g_end",
+			"fromSide": "bottom",
+			"toNode": "finish",
+			"toSide": "top",
+			"toEnd": "arrow",
+			"label": "是"
+		},
+		{
+			"id": "e28",
+			"fromNode": "cont",
+			"fromSide": "bottom",
+			"toNode": "wp_back",
+			"toSide": "right",
+			"toEnd": "arrow",
+			"label": "继续探索，回到当前 Task",
+			"color": "6"
+		},
+		{
+			"id": "e29",
+			"fromNode": "wp_back",
+			"fromSide": "top",
+			"toNode": "intent",
+			"toSide": "left",
+			"toEnd": "arrow",
+			"color": "6"
+		}
 	]
 }
