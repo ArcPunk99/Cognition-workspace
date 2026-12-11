@@ -11,3 +11,6 @@ desktop.ini
 
 # dsh workbench runtime state (session bindings)
 .workbench/
+
+# WorkBuddy 工具运行时文件（记忆、会话状态，不属于知识库内容）
+.workbuddy/
